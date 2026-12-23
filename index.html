@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>ស៊ីងខ្មែរ — បម្លែងអក្សរខ្មែរ ↔ ស៊ីងខ្មែរ</title>
+    <title>Khmer Translator — Khmer ↔ Sing Khmer</title>
     <meta
       name="description"
       content="បម្លែងអក្សរខ្មែរ និងស៊ីងខ្មែរ (Sing Khmer) ទៅវិញទៅមកភ្លាមៗ ក្នុងឧបករណ៍របស់អ្នក។"
@@ -24,10 +24,10 @@
     </div>
 
     <header class="topbar">
-      <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="ស៊ីងខ្មែរ — ទំព័រដើម">
+      <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="Khmer Translator — ទំព័រដើម">
         <span class="brand-mark" aria-hidden="true">ស</span>
         <span class="brand-text">
-          <span class="brand-name" data-i18n="brandName">ស៊ីងខ្មែរ</span>
+          <span class="brand-name" data-i18n="brandName">Khmer Translator</span>
           <span class="brand-sub">KHMER → SING KHMER</span>
         </span>
       </a>
@@ -36,9 +36,23 @@
         <a href="#bench" data-i18n="navConvert">បម្លែង</a>
         <a href="#about" data-i18n="navAbout">អំពី</a>
       </nav>
-      <div class="language-switch" role="group" data-i18n-aria="languageLabel" aria-label="ភាសា">
-        <button type="button" class="language-btn is-active" data-language="km" aria-pressed="true">ខ្មែរ</button>
-        <button type="button" class="language-btn" data-language="en" aria-pressed="false">English</button>
+      <div class="language-switch">
+        <select
+          id="languageSelect"
+          class="language-select"
+          data-i18n-aria="languageLabel"
+          aria-label="ភាសា"
+        >
+          <option value="km" lang="km">ខ្មែរ</option>
+          <option value="en" lang="en">English</option>
+          <option value="th" lang="th">ไทย</option>
+          <option value="vi" lang="vi">Tiếng Việt</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+        </select>
       </div>
       <div class="top-pill">
         <span class="pulse" aria-hidden="true"></span>
@@ -105,9 +119,14 @@
         class="bench"
         id="bench"
         data-direction="forward"
+        data-tool="convert"
         aria-label="ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ"
       >
         <div class="direction-control">
+          <div class="tool-switch" role="group" data-i18n-aria="toolGroupLabel" aria-label="របៀបប្រើប្រាស់">
+            <button type="button" class="tool-btn is-active" data-tool="convert" aria-pressed="true" data-i18n="converterMode">បម្លែង</button>
+            <button type="button" class="tool-btn" data-tool="translate" aria-pressed="false" data-i18n="translateMode">បកប្រែ</button>
+          </div>
           <button
             type="button"
             class="direction-btn"
@@ -132,7 +151,32 @@
             </svg>
             <span data-i18n="switchDirection">ប្តូរទិស</span>
           </button>
-          <br />
+        </div>
+        <div class="translation-controls" id="translationControls" hidden>
+          <label class="translation-select">
+            <span data-i18n="sourceLanguage">From</span>
+            <select id="sourceLanguageSelect" name="sourceLanguage">
+              <option value="auto" data-i18n="autoDetect">Detect language</option>
+            </select>
+          </label>
+          <button
+            type="button"
+            class="translation-swap"
+            id="swapTranslationBtn"
+            data-i18n-aria="swapLanguages"
+            data-i18n-title="swapLanguages"
+            aria-label="Swap source and target languages"
+            title="Swap source and target languages"
+          >↔</button>
+          <label class="translation-select">
+            <span data-i18n="targetLanguage">To</span>
+            <select id="targetLanguageSelect" name="targetLanguage">
+            </select>
+          </label>
+          <p class="translation-notice" data-i18n="translationNotice">
+            Only when you click Translate, this text is sent to Vercel and Google Cloud Translation.
+          </p>
+          <p class="translation-limit" data-i18n="translationLimit">Up to 5,000 characters per request.</p>
         </div>
         <div class="bench-grid">
           <div class="pane pane-in">
@@ -156,6 +200,9 @@
             ></textarea>
             <div class="pane-foot in-foot">
               <div class="input-actions">
+                <button type="button" class="btn-primary" id="translateBtn" data-i18n="translateButton" hidden>
+                  Translate
+                </button>
                 <button type="button" class="btn-ghost" id="pasteBtn">
                   <svg
                     width="15"
@@ -348,7 +395,7 @@
       </section>
 
       <footer class="footer">
-        <span data-i18n="footerBrand">ស៊ីងខ្មែរ — បង្កើតសម្រាប់អ្នកសរសេរខ្មែរ</span>
+        <span data-i18n="footerBrand">Khmer Translator — បង្កើតសម្រាប់អ្នកសរសេរខ្មែរ</span>
         <span
           data-i18n="footerSources">ទិន្នន័យ៖ Bayon-Labs/typer · M0nGKol/singkhmer · Khmer-Loeun</span
         >
@@ -375,6 +422,7 @@
 
     <script src="lexicon.js"></script>
     <script src="engine.js"></script>
+    <script src="translation-languages.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
