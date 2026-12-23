@@ -29,14 +29,6 @@ An offline-first web app that converts Khmer script to romanized chat Khmer and 
 - Khmer and English interface
 - គ្មាន framework, គ្មាន CDN, គ្មាន network request — អក្សររបស់អ្នកមិនចេញពីឧបករណ៍ឡើយ
 
-## Telegram Mini App
-
-The app is a static site and can run as a Telegram Mini App without a bot token or backend.
-
-1. In the repository, open **Settings → Pages** and set the build source to **GitHub Actions**.
-2. Push to `main` (or manually run **Deploy Telegram Mini App** from the Actions tab). After deployment, the app URL is `https://sophanetloeun-eng.github.io/singkhmer-transform/`.
-3. In [@BotFather](https://t.me/BotFather), choose your bot under `/mybots`, open **Bot Settings → Configure Mini App**, enable it, and set the app URL. See the [Telegram Mini Apps guide](https://core.telegram.org/bots/webapps) for other launch options.
-
 ## រចនាសម្ព័ន្ធឯកសារ
 
 | ឯកសារ | តួនាទី |
