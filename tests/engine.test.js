@@ -19,3 +19,9 @@ test('reverse preserves punctuation and unmatched words', () => {
 test('reverse resolves ambiguous spellings to the most frequent dictionary entry', () => {
   assert.equal(engine.reverse('mean').output, 'មាន');
 });
+
+test('នឹក uses nik in both conversion directions', () => {
+  assert.equal(engine.convert('នឹក').output, 'nik');
+  assert.equal(engine.reverse('nik').output, 'នឹក');
+  assert.equal(engine.reverse('nuek').output, 'nuek');
+});
