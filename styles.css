@@ -150,6 +150,62 @@ button { -webkit-tap-highlight-color: transparent; }
   text-decoration: none;
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(27, 27, 58, 0.16);
+  border-radius: 999px;
+  background: rgba(251, 246, 234, 0.72);
+}
+.site-nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: var(--ink);
+  color: var(--cream);
+}
+.site-nav a:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+
+.language-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(27, 27, 58, 0.16);
+  border-radius: 999px;
+  background: rgba(251, 246, 234, 0.72);
+}
+.language-btn {
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-khmer);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.language-btn:hover { color: var(--ink); }
+.language-btn.is-active {
+  background: var(--ink);
+  color: var(--cream);
+}
+.language-btn:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+
 .brand-mark {
   width: 46px;
   height: 46px;
@@ -859,6 +915,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 860px) {
+  .topbar { flex-wrap: wrap; }
+  .site-nav { order: 3; flex: 1 0 100%; justify-content: center; }
   .bench { box-shadow: 7px 7px 0 var(--ink); border-radius: 22px; }
   .bench-grid { grid-template-columns: minmax(0, 1fr); }
   .pane-out { border-top: 2px solid var(--ink); }
@@ -869,6 +927,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 600px) {
   .topbar { padding: calc(18px + var(--safe-top)) calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left)); }
+  .site-nav { order: 3; flex: 1 0 100%; justify-content: space-around; }
+  .site-nav a { padding: 7px 10px; font-size: 12.5px; }
   .brand-mark { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
   .brand-name { font-size: 19px; }
   .brand-sub { font-size: 9.5px; }
