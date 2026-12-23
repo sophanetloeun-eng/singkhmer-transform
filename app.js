@@ -19,6 +19,7 @@
   var hintLong = document.getElementById('hintLong');
   var directionBtn = document.getElementById('directionBtn');
   var modeSwitch = document.querySelector('.mode-switch');
+  var pasteBtn = document.getElementById('pasteBtn');
   var clearBtn = document.getElementById('clearBtn');
   var copyBtn = document.getElementById('copyBtn');
   var copyLabel = document.getElementById('copyLabel');
@@ -262,6 +263,49 @@
     render();
     input.focus();
   });
+
+  function pasteInput() {
+    var clipboard = navigator.clipboard;
+    if (!window.isSecureContext || !clipboard || typeof clipboard.readText !== 'function') {
+      input.focus();
+      showToast('មិនអាចអានក្តារតម្បៀតខ្លីបានទេ — សូមចុចក្នុងប្រអប់ ហើយបិទភ្ជាប់ដោយដៃ');
+      return;
+    }
+
+    var previousValue = input.value;
+    var read;
+    try {
+      read = clipboard.readText();
+    } catch (error) {
+      input.focus();
+      showToast('មិនអាចអានក្តារតម្បៀតខ្លីបានទេ — សូមបិទភ្ជាប់ដោយដៃ');
+      return;
+    }
+
+    read.then(function (text) {
+      if (input.value !== previousValue) {
+        input.focus();
+        showToast('អត្ថបទបានផ្លាស់ប្តូរ — សូមចុចបិទភ្ជាប់ម្តងទៀត');
+        return;
+      }
+      if (!text) {
+        input.focus();
+        showToast('ក្តារតម្បៀតខ្លីទទេ');
+        return;
+      }
+
+      input.focus();
+      input.value = text;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      haptic('select');
+      showToast('បានបិទភ្ជាប់ពីក្តារតម្បៀតខ្លី');
+    }, function () {
+      input.focus();
+      showToast('មិនអាចអានក្តារតម្បៀតខ្លីបានទេ — សូមអនុញ្ញាតការចូលប្រើ ឬបិទភ្ជាប់ដោយដៃ');
+    });
+  }
+
+  pasteBtn.addEventListener('click', pasteInput);
 
   // ------------------------------------------------------------------
   // Example chips
