@@ -246,6 +246,15 @@
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
   }
 
+  // Haptic feedback inside Telegram; silent no-op in a regular browser.
+  function haptic(kind, arg) {
+    var tg = window.SingKhmerTG;
+    if (!tg || !tg.active) return;
+    if (kind === 'impact') tg.impact(arg);
+    else if (kind === 'select') tg.select();
+    else if (kind === 'notify') tg.notify(arg);
+  }
+
   // ------------------------------------------------------------------
   // Output rendering
   // ------------------------------------------------------------------
@@ -332,6 +341,7 @@
     if (next === w.base) delete map[index];
     else map[index] = next;
 
+    haptic('impact', 'light');
     render();
 
     var btn = output.querySelector('.out-word[data-w="' + index + '"]');
@@ -367,6 +377,7 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      haptic('select');
       render();
     });
   });
@@ -409,6 +420,7 @@
       updateDirectionUI();
       rebuildChips();
       render();
+      haptic('select');
     });
   });
 
@@ -418,6 +430,7 @@
     resetOverrides();
     updateDirectionUI();
     rebuildChips();
+    haptic('select');
     render();
     input.focus();
   });
@@ -469,6 +482,7 @@
       input.focus();
       input.value = text;
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      haptic('select');
       showToast(t('pasteSuccess'));
     }, function () {
       input.focus();
@@ -504,6 +518,7 @@
         input.value = value;
         resetOverrides();
         updateChips();
+        haptic('select');
         render();
       });
       chipsEl.appendChild(chip);
@@ -536,9 +551,11 @@
 
     function finish(ok) {
       if (!ok) {
+        haptic('notify', 'error');
         showToast(t('copyFailed'));
         return;
       }
+      haptic('notify', 'success');
       copyBtn.classList.add('is-copied');
       copyLabel.textContent = t('copied');
       clearTimeout(copyTimer);
