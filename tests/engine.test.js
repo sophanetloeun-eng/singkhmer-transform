@@ -20,8 +20,9 @@ test('reverse resolves ambiguous spellings to the most frequent dictionary entry
   assert.equal(engine.reverse('mean').output, 'មាន');
 });
 
-test('នឹក uses nik in both conversion directions', () => {
-  assert.equal(engine.convert('នឹក').output, 'nik');
-  assert.equal(engine.reverse('nik').output, 'នឹក');
-  assert.equal(engine.reverse('nuek').output, 'nuek');
+test('ខឹង uses khg in both conversion directions', () => {
+  assert.equal(engine.convert('ខឹង').output, 'khg');
+  assert.equal(engine.convert('ខឹង', { mode: 'short' }).output, 'khg');
+  assert.equal(engine.reverse('khg').output, 'ខឹង');
+  assert.equal(engine.reverse('khoeng').output, 'khoeng');
 });

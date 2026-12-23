@@ -121,7 +121,7 @@ PREFER = {
     "សិក្សា": "seksa", "ភ្ញាក់": "phnheak", "ងារ": "ngear", "ហ៊ុន": "hon",
     "សកម្ម": "sakamm", "ធម្ម": "thomm",
     # calendar, polite particles, everyday nouns that the corpus spells awkwardly
-    "សប្តាហ៍": "sabtao", "សប្ដាហ៍": "sabtao", "ថ្ងៃសៅរ៍": "thngai sao",
+    "សប្តាហ៍": "sabada", "សប្ដាហ៍": "sabtao", "ថ្ងៃសៅរ៍": "thngai sao",
     "សៅរ៍": "sao", "ចន្ទ": "chan", "អង្គារ": "angkea", "ព្រហស្បតិ៍": "proh",
     "សុក្រ": "sok", "អាទិត្យ": "atit", "ហ៎": "ha", "នែ": "nae", "អើ": "ae",
     "ពិសារ": "pisa", "សាកលវិទ្យាល័យ": "sakalovityealay",
@@ -142,7 +142,7 @@ PREFER = {
     "បិណ្ឌ": "ben", "ភ្ជុំបិណ្ឌ": "phchom ben", "ចូលឆ្នាំ": "chol chhnam",
     "បុណ្យចូលឆ្នាំ": "bon chol chhnam", "បុណ្យភ្ជុំបិណ្ឌ": "bon phchom ben",
     # months
-    "មករា": "mokarea", "កុម្ភៈ": "kompheak", "មីនា": "mina", "មេសា": "mesa",
+    "មករា": "makara", "កុម្ភៈ": "kompheak", "មីនា": "minea", "មេសា": "mesa",
     "ឧសភា": "osaphea", "មិថុនា": "mithona", "កក្កដា": "kakkada", "សីហា": "seiha",
     "កញ្ញា": "kanhnha", "តុលា": "tola", "វិច្ឆិកា": "vichchheka", "ធ្នូ": "thnu",
     # tech words: chat users type these in Latin or phonetic Sing Khmer
@@ -164,7 +164,7 @@ SHORT = {
     "ទាំង": "tang", "អាច": "ach", "ឆ្នាំ": "chnam", "ត្រូវ": "trv", "ប្រទេស": "brotes",
     "របស់": "rbos", "គាត់": "kort", "លោក": "lok", "គេ": "ke", "ទេ": "te",
     "អត់": "ot", "បាទ": "bat", "ចាស": "ja", "ចាស៎": "ja", "សួស្តី": "sursdey",
-    "អញ្ចឹង": "anh jg", "ស៊ីងខ្មែរ": "sing khmer",
+    "អញ្ចឹង": "anh jg", "ស៊ីងខ្មែរ": "sing khmer", "នឹក": "nik",
 }
 
 # Extra words / spellings missing from the upstream lexicon.
@@ -250,19 +250,19 @@ EXTRA = {
     "បុណ្យភ្ជុំបិណ្ឌ": (200, ["bon phchom ben"]),
     "មករា": (200, ["mokarea", "mokara"]),
     "កុម្ភៈ": (200, ["kompheak", "komphe"]),
-    "មីនា": (200, ["mina"]),
+    "មីនា": (200, ["minea"]),
     "មេសា": (200, ["mesa"]),
     "ឧសភា": (150, ["osaphea"]),
     "មិថុនា": (150, ["mithona"]),
     "កក្កដា": (150, ["kakkada"]),
-    "សីហា": (150, ["seiha"]),
+    "សីហា": (150, ["seyha"]),
     "កញ្ញា": (200, ["kanhnha"]),
     "តុលា": (150, ["tola"]),
     "វិច្ឆិកា": (150, ["vichchheka"]),
     "ធ្នូ": (150, ["thnu"]),
     "កុំព្យូទ័រ": (300, ["computer", "kompyutoar"]),
-    "អ៊ីនធឺណិត": (300, ["internet", "inthuenet"]),
-    "ហ្វេសប៊ុក": (300, ["facebook", "feisbuk"]),
+    "អ៊ីនធឺណិត": (300, ["internet", "internet"]),
+    "ហ្វេសប៊ុក": (300, ["facebook", "fb"]),
     "យូធូប": (300, ["youtube", "yuthub"]),
     "តុកតុក": (200, ["tiktok", "toktok"]),
     "ធីកតុក": (200, ["tiktok", "thiktok"]),
