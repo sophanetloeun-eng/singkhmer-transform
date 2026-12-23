@@ -1,428 +1,158 @@
 <!doctype html>
 <html lang="km">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Khmer Translator — Khmer ↔ Sing Khmer</title>
-    <meta
-      name="description"
-      content="បម្លែងអក្សរខ្មែរ និងស៊ីងខ្មែរ (Sing Khmer) ទៅវិញទៅមកភ្លាមៗ ក្នុងឧបករណ៍របស់អ្នក។"
-    />
-    <meta name="theme-color" content="#F3EAD8" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1B3A'/%3E%3Cpath d='M16 24h26l-7-7m7 7-7 7' stroke='%23F5B93B' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l7 7m-7-7 7-7' stroke='%23F25C2A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="backdrop" aria-hidden="true">
-      <span class="ghost-glyph">ក</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ស៊ីងខ្មែរ — បម្លែងអក្សរខ្មែរ ↔ ស៊ីងខ្មែរ</title>
+  <meta name="description" content="បម្លែងអក្សរខ្មែរ និងស៊ីងខ្មែរ (Sing Khmer) ទៅវិញទៅមកភ្លាមៗ ក្នុងឧបករណ៍របស់អ្នក។">
+  <meta name="theme-color" content="#F3EAD8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1B3A'/%3E%3Cpath d='M16 24h26l-7-7m7 7-7 7' stroke='%23F5B93B' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l7 7m-7-7 7-7' stroke='%23F25C2A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="ghost-glyph">ក</span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ស៊ីងខ្មែរ — ទំព័រដើម">
+      <span class="brand-mark" aria-hidden="true">ស</span>
+      <span class="brand-text">
+        <span class="brand-name">ស៊ីងខ្មែរ</span>
+        <span class="brand-sub">KHMER → SING KHMER</span>
+      </span>
+    </a>
+    <div class="top-pill">
+      <span class="pulse" aria-hidden="true"></span>
+      ដំណើរការក្នុងឧបករណ៍ · មិនបញ្ជូនទិន្នន័យ
     </div>
+  </header>
 
-    <header class="topbar">
-      <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="Khmer Translator — ទំព័រដើម">
-        <span class="brand-mark" aria-hidden="true">ស</span>
-        <span class="brand-text">
-          <span class="brand-name" data-i18n="brandName">Khmer Translator</span>
-          <span class="brand-sub">KHMER → SING KHMER</span>
-        </span>
-      </a>
-      <nav class="site-nav" data-i18n-aria="navLabel" aria-label="ការរុករកសំខាន់">
-        <a href="#home" data-i18n="navHome">ទំព័រដើម</a>
-        <a href="#bench" data-i18n="navConvert">បម្លែង</a>
-        <a href="#about" data-i18n="navAbout">អំពី</a>
-      </nav>
-      <div class="language-switch">
-        <select
-          id="languageSelect"
-          class="language-select"
-          data-i18n-aria="languageLabel"
-          aria-label="ភាសា"
-        >
-          <option value="km" lang="km">ខ្មែរ</option>
-          <option value="en" lang="en">English</option>
-          <option value="th" lang="th">ไทย</option>
-          <option value="vi" lang="vi">Tiếng Việt</option>
-          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
-          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
-          <option value="ja" lang="ja">日本語</option>
-          <option value="fr" lang="fr">Français</option>
-          <option value="es" lang="es">Español</option>
-        </select>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-tag">ខ្មែរ</span>
+          <svg width="22" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M1 6h18m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="eyebrow-tag eyebrow-tag-alt">ស៊ីងខ្មែរ</span>
+          <span class="eyebrow-note">បម្លែងភ្លាមៗ</span>
+        </p>
+        <h1>វាយអក្សរខ្មែរ<br>ចេញជា<span class="hl">ស៊ីងខ្មែរ</span></h1>
+        <p class="lede">បម្លែងអក្សរខ្មែរទៅជាស៊ីងខ្មែរ ដែលគេប្រើសរសេរក្នុងឆាតរៀងរាល់ថ្ងៃ។ វាយរួច បានលទ្ធផលភ្លាម — ងាយអាន ត្រឹមត្រូវ ហើយអក្សររបស់អ្នកមិនចេញក្រៅឧបករណ៍ឡើយ។</p>
       </div>
-      <div class="top-pill">
-        <span class="pulse" aria-hidden="true"></span>
-        <span data-i18n="privacy">ដំណើរការក្នុងឧបករណ៍ · មិនបញ្ជូនទិន្នន័យ</span>
+
+      <aside class="specimen" aria-hidden="true">
+        <div class="specimen-stamp">Sing<br>Khmer</div>
+        <div class="specimen-row">
+          <span class="specimen-label">អក្សរខ្មែរ</span>
+          <span class="specimen-kh">ខ្ញុំចង់ទៅសាលារៀន</span>
+        </div>
+        <div class="specimen-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="specimen-row">
+          <span class="specimen-label specimen-label-out">ស៊ីងខ្មែរ</span>
+          <span class="specimen-sing">knhom jong tov sala rean</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bench" id="bench" data-direction="forward" aria-label="ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ">
+      <div class="direction-control">
+        <button type="button" class="direction-btn" id="directionBtn" aria-label="ប្តូរទៅបម្លែងស៊ីងខ្មែរទៅជាអក្សរខ្មែរ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15l-3-3"/><path d="m19 7-3 3"/><path d="M20 17H5l3 3"/><path d="m5 17 3-3"/></svg>
+          <span>ប្តូរទិស</span>
+        </button>
       </div>
-    </header>
-
-    <main class="shell" id="home">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="eyebrow-tag" data-i18n="tagKhmer">ខ្មែរ</span>
-            <svg
-              width="22"
-              height="12"
-              viewBox="0 0 22 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M1 6h18m-5-5 5 5-5 5"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span class="eyebrow-tag eyebrow-tag-alt" data-i18n="tagSing">ស៊ីងខ្មែរ</span>
-            <span class="eyebrow-note" data-i18n="instant">បម្លែងភ្លាមៗ</span>
-          </p>
-          <h1><span data-i18n="heroHeading1">វាយអក្សរខ្មែរ</span><br /><span data-i18n="heroHeading2">ចេញជា</span><span class="hl" data-i18n="heroHeadingHighlight">ស៊ីងខ្មែរ</span></h1>
-          <p class="lede" data-i18n="heroDescription">
-            បម្លែងអក្សរខ្មែរទៅជាស៊ីងខ្មែរ ដែលគេប្រើសរសេរក្នុងឆាតរៀងរាល់ថ្ងៃ។
-            វាយរួច បានលទ្ធផលភ្លាម — ងាយអាន ត្រឹមត្រូវ
-            ហើយអក្សររបស់អ្នកមិនចេញក្រៅឧបករណ៍ឡើយ។
-          </p>
-        </div>
-
-        <aside class="specimen" aria-hidden="true">
-          <div class="specimen-stamp">Sing<br />Khmer</div>
-          <div class="specimen-row">
-            <span class="specimen-label" data-i18n="sampleKhmer">អក្សរខ្មែរ</span>
-            <span class="specimen-kh">ខ្ញុំចង់ទៅសាលារៀន</span>
+      <div class="bench-grid">
+        <div class="pane pane-in">
+          <div class="pane-head">
+            <label class="pane-label" for="input"><span class="swatch swatch-in" aria-hidden="true"></span> <span id="inputLabelText">អក្សរខ្មែរ</span></label>
+            <span class="meta" id="charCount">០ តួអក្សរ</span>
           </div>
-          <div class="specimen-arrow">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 4v15m0 0-6-6m6 6 6-6"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-          <div class="specimen-row">
-            <span class="specimen-label specimen-label-out" data-i18n="sampleSing">ស៊ីងខ្មែរ</span>
-            <span class="specimen-sing">knhom jong tov sala rean</span>
-          </div>
-        </aside>
-      </section>
-
-      <section
-        class="bench"
-        id="bench"
-        data-direction="forward"
-        data-tool="convert"
-        aria-label="ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ"
-      >
-        <div class="direction-control">
-          <div class="tool-switch" role="group" data-i18n-aria="toolGroupLabel" aria-label="របៀបប្រើប្រាស់">
-            <button type="button" class="tool-btn is-active" data-tool="convert" aria-pressed="true" data-i18n="converterMode">បម្លែង</button>
-            <button type="button" class="tool-btn" data-tool="translate" aria-pressed="false" data-i18n="translateMode">បកប្រែ</button>
-          </div>
-          <button
-            type="button"
-            class="direction-btn"
-            id="directionBtn"
-            aria-label="ប្តូរទៅបម្លែងស៊ីងខ្មែរទៅជាអក្សរខ្មែរ"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 7h15l-3-3" />
-              <path d="m19 7-3 3" />
-              <path d="M20 17H5l3 3" />
-              <path d="m5 17 3-3" />
-            </svg>
-            <span data-i18n="switchDirection">ប្តូរទិស</span>
-          </button>
-        </div>
-        <div class="translation-controls" id="translationControls" hidden>
-          <label class="translation-select">
-            <span data-i18n="sourceLanguage">From</span>
-            <select id="sourceLanguageSelect" name="sourceLanguage">
-              <option value="auto" data-i18n="autoDetect">Detect language</option>
-            </select>
-          </label>
-          <button
-            type="button"
-            class="translation-swap"
-            id="swapTranslationBtn"
-            data-i18n-aria="swapLanguages"
-            data-i18n-title="swapLanguages"
-            aria-label="Swap source and target languages"
-            title="Swap source and target languages"
-          >↔</button>
-          <label class="translation-select">
-            <span data-i18n="targetLanguage">To</span>
-            <select id="targetLanguageSelect" name="targetLanguage">
-            </select>
-          </label>
-          <p class="translation-notice" data-i18n="translationNotice">
-            Only when you click Translate, this text is sent to Vercel and Google Cloud Translation.
-          </p>
-          <p class="translation-limit" data-i18n="translationLimit">Up to 5,000 characters per request.</p>
-        </div>
-        <div class="bench-grid">
-          <div class="pane pane-in">
-            <div class="pane-head">
-              <label class="pane-label" for="input"
-                ><span class="swatch swatch-in" aria-hidden="true"></span>
-                <span id="inputLabelText">អក្សរខ្មែរ</span></label
-              >
-              <span class="meta" id="charCount">០ តួអក្សរ</span>
-            </div>
-            <textarea
-              id="input"
-              name="khmer"
-              lang="km"
-              rows="5"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              placeholder="វាយ ឬបិទភ្ជាប់អក្សរខ្មែរនៅទីនេះ…"
-              aria-describedby="inputHint"
-            ></textarea>
-            <div class="pane-foot in-foot">
-              <div class="input-actions">
-                <button type="button" class="btn-primary" id="translateBtn" data-i18n="translateButton" hidden>
-                  Translate
-                </button>
-                <button type="button" class="btn-ghost" id="pasteBtn">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"
-                    />
-                    <rect x="9" y="2" width="6" height="4" rx="1" />
-                  </svg>
-                  <span data-i18n="paste">បិទភ្ជាប់</span>
-                </button>
-                <button type="button" class="btn-ghost" id="clearBtn">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 7h16" />
-                    <path d="M9.5 7V4.8h5V7" />
-                    <path d="M6.5 7l.9 12.2h9.2L17.5 7" />
-                  </svg>
-                  <span data-i18n="clear">លុបអស់</span>
-                </button>
-              </div>
-              <span class="hint" id="inputHint">បម្លែងភ្លាមៗ ពេលអ្នកវាយ</span>
-            </div>
-          </div>
-
-          <div class="pane pane-out">
-            <div class="pane-head">
-              <div class="pane-title-group">
-                <span class="pane-label pane-label-out" id="outputLabel"
-                  ><span class="swatch swatch-out" aria-hidden="true"></span>
-                  <span id="outputLabelText">ស៊ីងខ្មែរ</span></span
-                >
-                <span class="wordcount" id="wordCount"></span>
-              </div>
-              <div
-                class="mode-switch"
-                role="group"
-                data-i18n-aria="modeGroupLabel"
-                aria-label="របៀបសរសេរស៊ីងខ្មែរ"
-              >
-                <button
-                  type="button"
-                  class="mode-btn is-active"
-                  data-mode="readable"
-                  aria-pressed="true"
-                  title="សរសេរពេញៗ ងាយអាន"
-                  data-i18n="modeReadable"
-                  data-i18n-title="modeReadableTitle"
-                >
-                  អានងាយ
-                </button>
-                <button
-                  type="button"
-                  class="mode-btn"
-                  data-mode="short"
-                  aria-pressed="false"
-                  title="សរសេរខ្លីៗ ដូចពេលឆាត"
-                  data-i18n="modeShort"
-                  data-i18n-title="modeShortTitle"
-                >
-                  ខ្លីលឿន
-                </button>
-              </div>
-            </div>
-            <div class="out-stage" id="outStage">
-              <div
-                class="output"
-                id="output"
-                role="region"
-                aria-labelledby="outputLabel"
-                aria-live="polite"
-              ></div>
-              <div class="out-empty" id="outEmpty" hidden>
-                <strong id="emptyTitle"
-                  >លទ្ធផលស៊ីងខ្មែរ នឹងបង្ហាញនៅទីនេះ</strong
-                >
-                <span id="emptyDescription"
-                  >សរសេរអក្សរខ្មែរនៅខាងឆ្វេង
-                  រួចមើលវាក្លាយជាស៊ីងខ្មែរភ្លាមៗ។</span
-                >
-              </div>
-            </div>
-            <div class="pane-foot out-foot">
-              <span class="hint-out">
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"
-                  />
-                </svg>
-                <span id="outputHintText">ចុចលើពាក្យ ដើម្បីប្តូរ</span
-                ><span class="hint-long" id="hintLong">របៀបសរសេរ</span>
-              </span>
-              <button type="button" class="btn-copy" id="copyBtn">
-                <svg
-                  class="icon-copy"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="9" y="9" width="11" height="11" rx="2.6" />
-                  <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" />
-                </svg>
-                <svg
-                  class="icon-check"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span id="copyLabel">ចម្លង</span>
+          <textarea id="input" name="khmer" lang="km" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="វាយ ឬបិទភ្ជាប់អក្សរខ្មែរនៅទីនេះ…" aria-describedby="inputHint"></textarea>
+          <div class="pane-foot in-foot">
+            <div class="input-actions">
+              <button type="button" class="btn-ghost" id="pasteBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2" width="6" height="4" rx="1"/></svg>
+                បិទភ្ជាប់
+              </button>
+              <button type="button" class="btn-ghost" id="clearBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/></svg>
+                លុបអស់
               </button>
             </div>
+            <span class="hint" id="inputHint">បម្លែងភ្លាមៗ ពេលអ្នកវាយ</span>
           </div>
         </div>
 
-        <div class="examples">
-          <span class="examples-label" data-i18n="examples">ឧទាហរណ៍</span>
-          <div class="chips" id="chips"></div>
+        <div class="pane pane-out">
+          <div class="pane-head">
+            <div class="pane-title-group">
+              <span class="pane-label pane-label-out" id="outputLabel"><span class="swatch swatch-out" aria-hidden="true"></span> <span id="outputLabelText">ស៊ីងខ្មែរ</span></span>
+              <span class="wordcount" id="wordCount"></span>
+            </div>
+            <div class="mode-switch" role="group" aria-label="របៀបសរសេរស៊ីងខ្មែរ">
+              <button type="button" class="mode-btn is-active" data-mode="readable" aria-pressed="true" title="សរសេរពេញៗ ងាយអាន">អានងាយ</button>
+              <button type="button" class="mode-btn" data-mode="short" aria-pressed="false" title="សរសេរខ្លីៗ ដូចពេលឆាត">ខ្លីលឿន</button>
+            </div>
+          </div>
+          <div class="out-stage" id="outStage">
+            <div class="output" id="output" role="region" aria-labelledby="outputLabel" aria-live="polite"></div>
+            <div class="out-empty" id="outEmpty" hidden>
+              <strong id="emptyTitle">លទ្ធផលស៊ីងខ្មែរ នឹងបង្ហាញនៅទីនេះ</strong>
+              <span id="emptyDescription">សរសេរអក្សរខ្មែរនៅខាងឆ្វេង រួចមើលវាក្លាយជាស៊ីងខ្មែរភ្លាមៗ។</span>
+            </div>
+          </div>
+          <div class="pane-foot out-foot">
+            <span class="hint-out">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>
+              <span id="outputHintText">ចុចលើពាក្យ ដើម្បីប្តូរ</span><span class="hint-long" id="hintLong">របៀបសរសេរ</span>
+            </span>
+            <button type="button" class="btn-copy" id="copyBtn">
+              <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span id="copyLabel">ចម្លង</span>
+            </button>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section class="notes" id="about" data-i18n-aria="aboutLabel" aria-label="អំពីការប្រើប្រាស់">
-        <article class="note">
-          <div class="note-top">
-            <span class="note-num">01</span>
-            <h3 data-i18n="note1Title">វចនានុក្រមជាង ៩ពាន់ពាក្យ</h3>
-          </div>
-          <p data-i18n="note1Text">
-            ពាក្យខ្មែរទូទៅ
-            ត្រូវបានផ្គូផ្គងជាមួយការសរសេរស៊ីងខ្មែរដែលគេប្រើច្រើនជាងគេ។
-            ពាក្យណាគ្មានក្នុងបញ្ជី ត្រូវបានសរសេរតាមក្បួនបញ្ចេញសំឡេង។
-          </p>
-        </article>
-        <article class="note">
-          <div class="note-top">
-            <span class="note-num">02</span>
-            <h3 data-i18n="note2Title">ចុចលើពាក្យ ដើម្បីប្តូរ</h3>
-          </div>
-          <p data-i18n="note2Text">
-            ពាក្យខ្មែរខ្លះមានរបៀបសរសេរច្រើន។ ចុចលើពាក្យក្នុងប្រអប់លទ្ធផល
-            ដើម្បីប្តូរទៅរបៀបមួយផ្សេង ដែលអ្នកចូលចិត្តជាង។
-          </p>
-        </article>
-        <article class="note">
-          <div class="note-top">
-            <span class="note-num">03</span>
-            <h3 data-i18n="note3Title">ធ្វើការក្នុងឧបករណ៍របស់អ្នក</h3>
-          </div>
-          <p data-i18n="note3Text">
-            គ្មានអ្វីត្រូវបញ្ជូនទៅម៉ាស៊ីនមេទេ។ អ្នកអាចប្រើបានទោះគ្មានអ៊ីនធឺណិត
-            ហើយអក្សររបស់អ្នកមិនចេញពីឧបករណ៍ឡើយ។
-          </p>
-        </article>
-      </section>
+      <div class="examples">
+        <span class="examples-label">ឧទាហរណ៍</span>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
 
-      <footer class="footer">
-        <span data-i18n="footerBrand">Khmer Translator — បង្កើតសម្រាប់អ្នកសរសេរខ្មែរ</span>
-        <span
-          data-i18n="footerSources">ទិន្នន័យ៖ Bayon-Labs/typer · M0nGKol/singkhmer · Khmer-Loeun</span
-        >
-      </footer>
-    </main>
+    <section class="notes" aria-label="អំពីការប្រើប្រាស់">
+      <article class="note">
+        <div class="note-top"><span class="note-num">01</span><h3>វចនានុក្រមជាង ៩ពាន់ពាក្យ</h3></div>
+        <p>ពាក្យខ្មែរទូទៅ ត្រូវបានផ្គូផ្គងជាមួយការសរសេរស៊ីងខ្មែរដែលគេប្រើច្រើនជាងគេ។ ពាក្យណាគ្មានក្នុងបញ្ជី ត្រូវបានសរសេរតាមក្បួនបញ្ចេញសំឡេង។</p>
+      </article>
+      <article class="note">
+        <div class="note-top"><span class="note-num">02</span><h3>ចុចលើពាក្យ ដើម្បីប្តូរ</h3></div>
+        <p>ពាក្យខ្មែរខ្លះមានរបៀបសរសេរច្រើន។ ចុចលើពាក្យក្នុងប្រអប់លទ្ធផល ដើម្បីប្តូរទៅរបៀបមួយផ្សេង ដែលអ្នកចូលចិត្តជាង។</p>
+      </article>
+      <article class="note">
+        <div class="note-top"><span class="note-num">03</span><h3>ធ្វើការក្នុងឧបករណ៍របស់អ្នក</h3></div>
+        <p>គ្មានអ្វីត្រូវបញ្ជូនទៅម៉ាស៊ីនមេទេ។ អ្នកអាចប្រើបានទោះគ្មានអ៊ីនធឺណិត ហើយអក្សររបស់អ្នកមិនចេញពីឧបករណ៍ឡើយ។</p>
+      </article>
+    </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="footer">
+      <span>ស៊ីងខ្មែរ — បង្កើតសម្រាប់អ្នកសរសេរខ្មែរ</span>
+      <span>ទិន្នន័យ៖ Bayon-Labs/typer · M0nGKol/singkhmer · Khmer-Loeun</span>
+    </footer>
+  </main>
 
-    <noscript>
-      <p
-        style="
-          max-width: 640px;
-          margin: 24px auto;
-          padding: 16px 20px;
-          border: 2px solid #1b1b3a;
-          border-radius: 14px;
-          background: #fbf6ea;
-          font-family: sans-serif;
-        "
-      >
-        សូមបើក JavaScript ដើម្បីប្រើឧបករណ៍បម្លែងនេះ។
-      </p>
-    </noscript>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="lexicon.js"></script>
-    <script src="engine.js"></script>
-    <script src="translation-languages.js"></script>
-    <script src="app.js"></script>
-  </body>
+  <noscript>
+    <p style="max-width:640px;margin:24px auto;padding:16px 20px;border:2px solid #1B1B3A;border-radius:14px;background:#FBF6EA;font-family:sans-serif;">
+      សូមបើក JavaScript ដើម្បីប្រើឧបករណ៍បម្លែងនេះ។
+    </p>
+  </noscript>
+
+  <script src="lexicon.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
