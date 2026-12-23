@@ -1,0 +1,67 @@
+# ស៊ីងខ្មែរ — Khmer → Sing Khmer
+
+Mini app បម្លែង **អក្សរខ្មែរ → ស៊ីងខ្មែរ (Sing Khmer)** ដែលគេប្រើសរសេរក្នុងឆាតប្រចាំថ្ងៃ។
+A tiny, offline-first web app that turns Khmer script into romanized chat Khmer.
+
+![desktop preview](../browser-screenshots/sing-khmer-desktop.png)
+
+## របៀបប្រើ
+
+បើក `index.html` ក្នុង browser ណាមួយ (គ្រាន់តែ double-click ក៏បាន) — មិនត្រូវការអ៊ីនធឺណិត ឬ server ទេ។
+
+1. វាយ ឬបិទភ្ជាប់អក្សរខ្មែរក្នុងប្រអប់ខាងឆ្វេង — លទ្ធផលស៊ីងខ្មែរបង្ហាញភ្លាមៗ។
+2. ជ្រើសរបៀប **អានងាយ** (ពេញៗ ងាយអាន) ឬ **ខ្លីលឿន** (ខ្លីៗ ដូចពេលឆាត)។
+3. ចុចលើពាក្យណាមួយក្នុងលទ្ធផល ដើម្បីប្តូររបៀបសរសេររបស់ពាក្យនោះ (ការជ្រើសរើសចងចាំតាមរបៀបនីមួយៗ)។
+4. ចុច **ចម្លង** ដើម្បីចម្លងលទ្ធផលទាំងមូល។
+
+### អ្វីដែលគាំទ្រ
+
+- វចនានុក្រម ~៩,៣០០ ពាក្យ + ការបំបែកពាក្យដោយ DP (ពាក្យផ្សំដូចជា `សាលារៀន`, `ថ្ងៃនេះ` ត្រូវបានផ្គុំដោយស្វ័យប្រវត្តិ)
+- ពាក្យក្រៅបញ្ជី → សរសេរតាមក្បួនបញ្ចេញសំឡេង ហើយសម្គាល់ដោយបន្ទាត់ចុចក្រោមពណ៌ (ចុចដើម្បីប្តូរបានដែរ)
+- សញ្ញាវណ្ណយុត្តិខ្មែរ៖ `។ → .`, `៕ → !`, `៖ → :`, `៘៙៚ → ...`, `ៗ → 2`
+- លេខខ្មែរ → លេខអារ៉ាប់ (`២០២៦ → 2026`)
+- រក្សាអក្សរឡាតាំង លេខ emoji និងបន្ទាត់ថ្មីដដែល
+- Responsive (desktop / tablet / mobile), keyboard accessible, `prefers-reduced-motion`
+- គ្មាន framework, គ្មាន CDN, គ្មាន network request — អក្សររបស់អ្នកមិនចេញពីឧបករណ៍ឡើយ
+
+## រចនាសម្ព័ន្ធឯកសារ
+
+| ឯកសារ | តួនាទី |
+| --- | --- |
+| `index.html` | ទំព័រ UI (ភាសាខ្មែរ, inline SVG, data-URI favicon) |
+| `styles.css` | រចនាប័ទ្មទាំងអស់ + `@font-face` សម្រាប់ពុម្ពអក្សរក្នុងស្រុក |
+| `app.js` | UI glue៖ render លទ្ធផល, ចុចប្តូរពាក្យ, mode, ចម្លង, ឧទាហរណ៍ |
+| `engine.js` | Engine៖ segmenter, rule-based romanizer, renderer, `window.SingKhmerEngine` |
+| `lexicon.js` | វចនានុក្រមដែល generate ដោយ `tools/build_lexicon.py` (កុំកែដោយដៃ) |
+| `fonts/` | Moul, Kantumruy Pro, Space Grotesk (woff2, ក្នុងស្រុក) |
+| `tools/build_lexicon.py` | Script សាងសង់ `lexicon.js` ពីទិន្នន័យខាងក្រោម |
+
+### Engine API (សម្រាប់ប្រើបន្ត)
+
+```js
+// window.SingKhmerEngine
+const res = SingKhmerEngine.convert('សួស្តីបង! មានសុខភាពល្អទេ?', { mode: 'short' });
+res.output; // "sursdey bg! mean sokhapheap lo te?"
+res.parts;  // [{t:'word', i:0, s:'sursdey', kh:'សួស្តី'}, {t:'text', s:' '}, ...]
+res.words;  // [{kh, out, base, choices, overridden, unknown}, ...]
+res.stats;  // {inputChars, outputChars, words, unknown}
+SingKhmerEngine.render('សួស្តីបង!'); // plain string
+```
+
+## សាងសង់វចនានុក្រមឡើងវិញ (optional)
+
+`lexicon.js` ត្រូវបាន commit រួចហើយ — មិនចាំបាច់សាងសង់ឡើងវិញទេ។ បើចង់កែពាក្យ សូមកែតារាង `PREFER` / `SHORT` / `EXTRA` ក្នុង `tools/build_lexicon.py` រួចរត់៖
+
+```bash
+python3 tools/build_lexicon.py \
+  --typer  /path/to/Bayon-Labs/typer \
+  --seed   /path/to/M0nGKol/singkhmer \
+  --loeun  /path/to/Khmer-Loeun
+```
+
+## ទិន្នន័យ និងអាជ្ញាបណ្ណ
+
+- Spelling data: [Bayon-Labs/typer](https://github.com/Bayon-Labs/typer) (MIT)
+- Seed spellings: [M0nGKol/singkhmer](https://github.com/M0nGKol/singkhmer) (CC BY 4.0)
+- Dictionary variants: [Khmer-Loeun](https://github.com/chhay-sophal/Khmer-Loeun) (MIT)
+- Fonts: Moul, Kantumruy Pro, Space Grotesk (SIL Open Font License 1.1)
