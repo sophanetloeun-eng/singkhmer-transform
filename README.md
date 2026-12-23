@@ -1,7 +1,7 @@
 # ស៊ីងខ្មែរ — Khmer → Sing Khmer
 
-Mini app បម្លែង **អក្សរខ្មែរ → ស៊ីងខ្មែរ (Sing Khmer)** ដែលគេប្រើសរសេរក្នុងឆាតប្រចាំថ្ងៃ។
-A tiny, offline-first web app that turns Khmer script into romanized chat Khmer.
+Mini app បម្លែង **អក្សរខ្មែរ ↔ ស៊ីងខ្មែរ (Sing Khmer)** ដែលគេប្រើសរសេរក្នុងឆាតប្រចាំថ្ងៃ។
+An offline-first web app that converts Khmer script to romanized chat Khmer and back.
 
 ![desktop preview](../browser-screenshots/sing-khmer-desktop.png)
 
@@ -12,12 +12,14 @@ A tiny, offline-first web app that turns Khmer script into romanized chat Khmer.
 1. វាយ ឬបិទភ្ជាប់អក្សរខ្មែរក្នុងប្រអប់ខាងឆ្វេង — លទ្ធផលស៊ីងខ្មែរបង្ហាញភ្លាមៗ។
 2. ជ្រើសរបៀប **អានងាយ** (ពេញៗ ងាយអាន) ឬ **ខ្លីលឿន** (ខ្លីៗ ដូចពេលឆាត)។
 3. ចុចលើពាក្យណាមួយក្នុងលទ្ធផល ដើម្បីប្តូររបៀបសរសេររបស់ពាក្យនោះ (ការជ្រើសរើសចងចាំតាមរបៀបនីមួយៗ)។
-4. ចុច **ចម្លង** ដើម្បីចម្លងលទ្ធផលទាំងមូល។
+4. ចុច **ប្តូរទិស** ដើម្បីបម្លែងស៊ីងខ្មែរត្រឡប់ទៅជាអក្សរខ្មែរ។ ការបម្លែងត្រឡប់ប្រើវចនានុក្រម ដូច្នេះពាក្យមិនស្គាល់នៅដដែល ហើយពាក្យដែលសរសេរដូចគ្នាច្រើនន័យនឹងជ្រើសតាមប្រេកង់ក្នុងវចនានុក្រម។
+5. ចុច **ចម្លង** ដើម្បីចម្លងលទ្ធផលទាំងមូល។
 
 ### អ្វីដែលគាំទ្រ
 
 - វចនានុក្រម ~៩,៣០០ ពាក្យ + ការបំបែកពាក្យដោយ DP (ពាក្យផ្សំដូចជា `សាលារៀន`, `ថ្ងៃនេះ` ត្រូវបានផ្គុំដោយស្វ័យប្រវត្តិ)
 - ពាក្យក្រៅបញ្ជី → សរសេរតាមក្បួនបញ្ចេញសំឡេង ហើយសម្គាល់ដោយបន្ទាត់ចុចក្រោមពណ៌ (ចុចដើម្បីប្តូរបានដែរ)
+- បម្លែងត្រឡប់ស៊ីងខ្មែរ → ខ្មែរ តាមវចនានុក្រម; ពាក្យដែលរកមិនឃើញនៅដដែល
 - សញ្ញាវណ្ណយុត្តិខ្មែរ៖ `។ → .`, `៕ → !`, `៖ → :`, `៘៙៚ → ...`, `ៗ → 2`
 - លេខខ្មែរ → លេខអារ៉ាប់ (`២០២៦ → 2026`)
 - រក្សាអក្សរឡាតាំង លេខ emoji និងបន្ទាត់ថ្មីដដែល
@@ -31,7 +33,7 @@ A tiny, offline-first web app that turns Khmer script into romanized chat Khmer.
 | `index.html` | ទំព័រ UI (ភាសាខ្មែរ, inline SVG, data-URI favicon) |
 | `styles.css` | រចនាប័ទ្មទាំងអស់ + `@font-face` សម្រាប់ពុម្ពអក្សរក្នុងស្រុក |
 | `app.js` | UI glue៖ render លទ្ធផល, ចុចប្តូរពាក្យ, mode, ចម្លង, ឧទាហរណ៍ |
-| `engine.js` | Engine៖ segmenter, rule-based romanizer, renderer, `window.SingKhmerEngine` |
+| `engine.js` | Engine៖ segmenter, rule-based romanizer, reverse dictionary, renderer, `window.SingKhmerEngine` |
 | `lexicon.js` | វចនានុក្រមដែល generate ដោយ `tools/build_lexicon.py` (កុំកែដោយដៃ) |
 | `fonts/` | Moul, Kantumruy Pro, Space Grotesk (woff2, ក្នុងស្រុក) |
 | `tools/build_lexicon.py` | Script សាងសង់ `lexicon.js` ពីទិន្នន័យខាងក្រោម |
@@ -46,6 +48,7 @@ res.parts;  // [{t:'word', i:0, s:'sursdey', kh:'សួស្តី'}, {t:'text'
 res.words;  // [{kh, out, base, choices, overridden, unknown}, ...]
 res.stats;  // {inputChars, outputChars, words, unknown}
 SingKhmerEngine.render('សួស្តីបង!'); // plain string
+SingKhmerEngine.reverse('sursdey bong!').output; // "សួស្ដី បង!"
 ```
 
 ## សាងសង់វចនានុក្រមឡើងវិញ (optional)

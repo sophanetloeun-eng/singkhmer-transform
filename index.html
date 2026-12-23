@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ស៊ីងខ្មែរ — បម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ</title>
-  <meta name="description" content="បម្លែងអក្សរខ្មែរទៅជាស៊ីងខ្មែរ (Sing Khmer) ភ្លាមៗ ក្នុងឧបករណ៍របស់អ្នក។ ចុចលើពាក្យនីមួយៗ ដើម្បីជ្រើសរើសរបៀបសរសេរដែលអ្នកចូលចិត្ត។">
+  <title>ស៊ីងខ្មែរ — បម្លែងអក្សរខ្មែរ ↔ ស៊ីងខ្មែរ</title>
+  <meta name="description" content="បម្លែងអក្សរខ្មែរ និងស៊ីងខ្មែរ (Sing Khmer) ទៅវិញទៅមកភ្លាមៗ ក្នុងឧបករណ៍របស់អ្នក។">
   <meta name="theme-color" content="#F3EAD8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1B3A'/%3E%3Cpath d='M16 24h26l-7-7m7 7-7 7' stroke='%23F5B93B' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l7 7m-7-7 7-7' stroke='%23F25C2A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -57,11 +57,17 @@
       </aside>
     </section>
 
-    <section class="bench" aria-label="ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ">
+    <section class="bench" id="bench" data-direction="forward" aria-label="ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ">
+      <div class="direction-control">
+        <button type="button" class="direction-btn" id="directionBtn" aria-label="ប្តូរទៅបម្លែងស៊ីងខ្មែរទៅជាអក្សរខ្មែរ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15l-3-3"/><path d="m19 7-3 3"/><path d="M20 17H5l3 3"/><path d="m5 17 3-3"/></svg>
+          <span>ប្តូរទិស</span>
+        </button>
+      </div>
       <div class="bench-grid">
         <div class="pane pane-in">
           <div class="pane-head">
-            <label class="pane-label" for="input"><span class="swatch swatch-in" aria-hidden="true"></span> អក្សរខ្មែរ</label>
+            <label class="pane-label" for="input"><span class="swatch swatch-in" aria-hidden="true"></span> <span id="inputLabelText">អក្សរខ្មែរ</span></label>
             <span class="meta" id="charCount">០ តួអក្សរ</span>
           </div>
           <textarea id="input" name="khmer" lang="km" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="វាយ ឬបិទភ្ជាប់អក្សរខ្មែរនៅទីនេះ…" aria-describedby="inputHint"></textarea>
@@ -77,7 +83,7 @@
         <div class="pane pane-out">
           <div class="pane-head">
             <div class="pane-title-group">
-              <span class="pane-label pane-label-out" id="outputLabel"><span class="swatch swatch-out" aria-hidden="true"></span> ស៊ីងខ្មែរ</span>
+              <span class="pane-label pane-label-out" id="outputLabel"><span class="swatch swatch-out" aria-hidden="true"></span> <span id="outputLabelText">ស៊ីងខ្មែរ</span></span>
               <span class="wordcount" id="wordCount"></span>
             </div>
             <div class="mode-switch" role="group" aria-label="របៀបសរសេរស៊ីងខ្មែរ">
@@ -88,14 +94,14 @@
           <div class="out-stage" id="outStage">
             <div class="output" id="output" role="region" aria-labelledby="outputLabel" aria-live="polite"></div>
             <div class="out-empty" id="outEmpty" hidden>
-              <strong>លទ្ធផលស៊ីងខ្មែរ នឹងបង្ហាញនៅទីនេះ</strong>
-              <span>សរសេរអក្សរខ្មែរនៅខាងឆ្វេង រួចមើលវាក្លាយជាស៊ីងខ្មែរភ្លាមៗ។</span>
+              <strong id="emptyTitle">លទ្ធផលស៊ីងខ្មែរ នឹងបង្ហាញនៅទីនេះ</strong>
+              <span id="emptyDescription">សរសេរអក្សរខ្មែរនៅខាងឆ្វេង រួចមើលវាក្លាយជាស៊ីងខ្មែរភ្លាមៗ។</span>
             </div>
           </div>
           <div class="pane-foot out-foot">
             <span class="hint-out">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>
-              ចុចលើពាក្យ ដើម្បីប្តូរ<span class="hint-long">របៀបសរសេរ</span>
+              <span id="outputHintText">ចុចលើពាក្យ ដើម្បីប្តូរ</span><span class="hint-long" id="hintLong">របៀបសរសេរ</span>
             </span>
             <button type="button" class="btn-copy" id="copyBtn">
               <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>

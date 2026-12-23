@@ -1,4 +1,4 @@
-/* engine.js — Khmer script → Sing Khmer (romanized Khmer chat spelling)
+/* engine.js — Khmer script ↔ Sing Khmer (romanized Khmer chat spelling)
  *
  * Pure client-side logic, no dependencies. Loaded after lexicon.js.
  * Works in the browser (window.SingKhmerEngine) and in Node for tests.
@@ -276,6 +276,7 @@
   // ======================================================================
   var ENTRIES = Object.create(null);
   var ALIAS = Object.create(null);
+  var REVERSE_ENTRIES = Object.create(null);
   var TOTAL_FREQ = 0;
   var LOG_TOTAL = 1;
   var MAX_WORD_LEN = 1;
@@ -302,6 +303,11 @@
         choices: choices,
         logp: 0
       };
+      choices.forEach(function (spelling) {
+        var key = spelling.toLowerCase();
+        if (!REVERSE_ENTRIES[key]) REVERSE_ENTRIES[key] = [];
+        REVERSE_ENTRIES[key].push({ word: w, freq: Math.max(1, raw[0] | 0) });
+      });
       TOTAL_FREQ += Math.max(1, raw[0] | 0);
       WORD_COUNT++;
       var len = Array.from(w).length;
@@ -315,6 +321,11 @@
     for (var word2 in ENTRIES) {
       var f = foldKey(word2);
       if (!(f in ENTRIES) && !(f in ALIAS)) ALIAS[f] = word2;
+    }
+    for (var spelling in REVERSE_ENTRIES) {
+      REVERSE_ENTRIES[spelling].sort(function (a, b) {
+        return b.freq - a.freq || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
+      });
     }
   })();
 
@@ -697,10 +708,39 @@
     };
   }
 
+  /**
+   * Convert romanized Sing Khmer back to its most common dictionary match.
+   * Unmatched roman words are kept as typed; ambiguous spellings prefer frequency.
+   */
+  function reverse(text) {
+    var normalized = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+    var words = 0;
+    var unknown = 0;
+    var output = normalized.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, function (spelling) {
+      var matches = REVERSE_ENTRIES[spelling.toLowerCase()];
+      if (!matches) {
+        unknown++;
+        return spelling;
+      }
+      words++;
+      return matches[0].word;
+    });
+    return {
+      output: output,
+      stats: {
+        inputChars: Array.from(normalized).length,
+        outputChars: Array.from(output).length,
+        words: words,
+        unknown: unknown
+      }
+    };
+  }
+
   function render(tokens) { return renderTokens(tokens); }
 
   var api = {
     convert: convert,
+    reverse: reverse,
     render: render,
     renderParts: renderParts,
     ruleRomanize: ruleRomanize,

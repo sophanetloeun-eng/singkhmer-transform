@@ -1,4 +1,4 @@
-/* app.js — UI glue for ស៊ីងខ្មែរ (Khmer script → Sing Khmer) */
+/* app.js — UI glue for ស៊ីងខ្មែរ (Khmer script ↔ Sing Khmer) */
 (function () {
   'use strict';
 
@@ -6,9 +6,19 @@
   if (!E) return;
 
   var input = document.getElementById('input');
+  var bench = document.getElementById('bench');
   var output = document.getElementById('output');
   var outEmpty = document.getElementById('outEmpty');
   var outStage = document.getElementById('outStage');
+  var inputLabelText = document.getElementById('inputLabelText');
+  var outputLabelText = document.getElementById('outputLabelText');
+  var inputHint = document.getElementById('inputHint');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyDescription = document.getElementById('emptyDescription');
+  var outputHintText = document.getElementById('outputHintText');
+  var hintLong = document.getElementById('hintLong');
+  var directionBtn = document.getElementById('directionBtn');
+  var modeSwitch = document.querySelector('.mode-switch');
   var clearBtn = document.getElementById('clearBtn');
   var copyBtn = document.getElementById('copyBtn');
   var copyLabel = document.getElementById('copyLabel');
@@ -27,6 +37,7 @@
   ];
 
   var state = {
+    direction: 'forward',
     mode: 'readable',
     overrides: { readable: {}, short: {} },
     last: null
@@ -75,33 +86,39 @@
 
   function render() {
     var overrides = state.overrides[state.mode];
-    var res = E.convert(input.value, { mode: state.mode, overrides: overrides });
+    var reverse = state.direction === 'reverse';
+    var res = reverse
+      ? E.reverse(input.value)
+      : E.convert(input.value, { mode: state.mode, overrides: overrides });
     state.last = res;
 
     var scrollTop = outStage.scrollTop;
-    var frag = document.createDocumentFragment();
-
-    res.parts.forEach(function (p) {
-      if (p.t === 'word') {
-        var w = res.words[p.i];
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'out-word' +
-          (w.overridden ? ' is-alt' : '') +
-          (w.unknown ? ' is-guess' : '') +
-          (w.choices.length <= 1 && !w.unknown ? ' is-single' : '');
-        btn.setAttribute('data-w', String(p.i));
-        btn.textContent = p.s;
-        btn.title = wordTitle(w);
-        btn.setAttribute('aria-label', wordTitle(w));
-        frag.appendChild(btn);
-      } else {
-        frag.appendChild(document.createTextNode(p.s));
-      }
-    });
-
     output.textContent = '';
-    output.appendChild(frag);
+    if (reverse) {
+      output.textContent = res.output;
+    } else {
+      var frag = document.createDocumentFragment();
+      res.parts.forEach(function (p) {
+        if (p.t === 'word') {
+          var w = res.words[p.i];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'out-word' +
+            (w.overridden ? ' is-alt' : '') +
+            (w.unknown ? ' is-guess' : '') +
+            (w.choices.length <= 1 && !w.unknown ? ' is-single' : '');
+          btn.setAttribute('data-w', String(p.i));
+          btn.textContent = p.s;
+          btn.title = wordTitle(w);
+          btn.setAttribute('aria-label', wordTitle(w));
+          frag.appendChild(btn);
+        } else {
+          frag.appendChild(document.createTextNode(p.s));
+        }
+      });
+      output.appendChild(frag);
+    }
+    output.lang = reverse ? 'km' : 'en';
 
     var hasOutput = res.output.length > 0;
     output.hidden = !hasOutput;
@@ -110,9 +127,11 @@
 
     // Meta
     charCount.textContent = toKhmerDigits(res.stats.inputChars) + ' តួអក្សរ';
-    if (res.stats.words > 0) {
-      var wc = toKhmerDigits(res.stats.words) + ' ពាក្យ';
-      if (res.stats.unknown > 0) wc += ' · ' + toKhmerDigits(res.stats.unknown) + ' តាមក្បួន';
+    if (res.stats.words > 0 || (reverse && res.stats.unknown > 0)) {
+      var wc = toKhmerDigits(res.stats.words) + (reverse ? ' ផ្គូផ្គង' : ' ពាក្យ');
+      if (res.stats.unknown > 0) {
+        wc += ' · ' + toKhmerDigits(res.stats.unknown) + (reverse ? ' មិនទាន់ផ្គូផ្គង' : ' តាមក្បួន');
+      }
       wordCount.textContent = wc;
     } else {
       wordCount.textContent = '';
@@ -125,6 +144,7 @@
   // Per-word spelling cycle
   // ------------------------------------------------------------------
   function cycleWord(index) {
+    if (state.direction !== 'forward') return;
     var res = state.last;
     if (!res) return;
     var w = res.words[index];
@@ -186,6 +206,49 @@
     state.overrides.short = {};
   }
 
+  function updateDirectionUI() {
+    var reverse = state.direction === 'reverse';
+    bench.setAttribute('data-direction', state.direction);
+    bench.setAttribute('aria-label', reverse
+      ? 'ផ្ទាំងបម្លែងស៊ីងខ្មែរ ទៅជាអក្សរខ្មែរ'
+      : 'ផ្ទាំងបម្លែងអក្សរខ្មែរ ទៅជាស៊ីងខ្មែរ');
+    input.lang = reverse ? 'en' : 'km';
+    input.name = reverse ? 'sing-khmer' : 'khmer';
+    input.placeholder = reverse
+      ? 'វាយ ឬបិទភ្ជាប់ស៊ីងខ្មែរនៅទីនេះ…'
+      : 'វាយ ឬបិទភ្ជាប់អក្សរខ្មែរនៅទីនេះ…';
+    inputLabelText.textContent = reverse ? 'ស៊ីងខ្មែរ' : 'អក្សរខ្មែរ';
+    outputLabelText.textContent = reverse ? 'អក្សរខ្មែរ' : 'ស៊ីងខ្មែរ';
+    inputHint.textContent = reverse
+      ? 'ពាក្យក្នុងវចនានុក្រមនឹងត្រូវបម្លែងភ្លាមៗ'
+      : 'បម្លែងភ្លាមៗ ពេលអ្នកវាយ';
+    emptyTitle.textContent = reverse
+      ? 'លទ្ធផលអក្សរខ្មែរ នឹងបង្ហាញនៅទីនេះ'
+      : 'លទ្ធផលស៊ីងខ្មែរ នឹងបង្ហាញនៅទីនេះ';
+    emptyDescription.textContent = reverse
+      ? 'សរសេរស៊ីងខ្មែរនៅខាងឆ្វេង ដើម្បីបម្លែងទៅជាអក្សរខ្មែរ។'
+      : 'សរសេរអក្សរខ្មែរនៅខាងឆ្វេង រួចមើលវាក្លាយជាស៊ីងខ្មែរភ្លាមៗ។';
+    outputHintText.textContent = reverse
+      ? 'ពាក្យមិនស្គាល់នៅដដែល'
+      : 'ចុចលើពាក្យ ដើម្បីប្តូរ';
+    hintLong.hidden = reverse;
+    directionBtn.setAttribute('aria-label', reverse
+      ? 'ប្តូរទៅបម្លែងអក្សរខ្មែរទៅជាស៊ីងខ្មែរ'
+      : 'ប្តូរទៅបម្លែងស៊ីងខ្មែរទៅជាអក្សរខ្មែរ');
+    modeSwitch.hidden = reverse;
+  }
+
+  directionBtn.addEventListener('click', function () {
+    input.value = state.last ? state.last.output : '';
+    state.direction = state.direction === 'forward' ? 'reverse' : 'forward';
+    resetOverrides();
+    updateDirectionUI();
+    rebuildChips();
+    haptic('select');
+    render();
+    input.focus();
+  });
+
   input.addEventListener('input', function () {
     resetOverrides();
     updateChips();
@@ -206,25 +269,33 @@
   function updateChips() {
     var current = input.value.trim();
     Array.prototype.forEach.call(chipsEl.children, function (chip) {
-      chip.classList.toggle('is-active', chip.textContent === current);
+      chip.classList.toggle('is-active', chip.getAttribute('data-value') === current);
     });
   }
 
-  EXAMPLES.forEach(function (example) {
-    var chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'chip';
-    chip.textContent = example;
-    chip.title = 'ចុចដើម្បីសាកមើលឧទាហរណ៍នេះ';
-    chip.addEventListener('click', function () {
-      input.value = example;
-      resetOverrides();
-      updateChips();
-      haptic('select');
-      render();
+  function rebuildChips() {
+    chipsEl.textContent = '';
+    EXAMPLES.forEach(function (example) {
+      var value = state.direction === 'reverse'
+        ? E.convert(example, { mode: state.mode }).output
+        : example;
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = value;
+      chip.setAttribute('data-value', value);
+      chip.title = 'ចុចដើម្បីសាកមើលឧទាហរណ៍នេះ';
+      chip.addEventListener('click', function () {
+        input.value = value;
+        resetOverrides();
+        updateChips();
+        haptic('select');
+        render();
+      });
+      chipsEl.appendChild(chip);
     });
-    chipsEl.appendChild(chip);
-  });
+    updateChips();
+  }
 
   // ------------------------------------------------------------------
   // Copy
@@ -293,7 +364,8 @@
   // Boot
   // ------------------------------------------------------------------
   input.value = EXAMPLES[0];
-  updateChips();
+  updateDirectionUI();
+  rebuildChips();
   render();
 
   // Debug / test hook (harmless in production).
