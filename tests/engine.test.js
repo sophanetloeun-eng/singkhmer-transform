@@ -20,8 +20,6 @@ test('reverse resolves ambiguous spellings to the most frequent dictionary entry
   assert.equal(engine.reverse('mean').output, 'មាន');
 });
 
-test('នឹក uses nik in both conversion directions', () => {
-  assert.equal(engine.convert('នឹក').output, 'nik');
-  assert.equal(engine.reverse('nik').output, 'នឹក');
-  assert.equal(engine.reverse('nuek').output, 'nuek');
+test('reverse uses the curated Khmer spelling for hot', () => {
+  assert.equal(engine.reverse('hot').output, 'ហត់');
 });

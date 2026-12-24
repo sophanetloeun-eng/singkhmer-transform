@@ -277,6 +277,7 @@
   var ENTRIES = Object.create(null);
   var ALIAS = Object.create(null);
   var REVERSE_ENTRIES = Object.create(null);
+  var REVERSE_PREFER = { hot: 'ហត់' };
   var TOTAL_FREQ = 0;
   var LOG_TOTAL = 1;
   var MAX_WORD_LEN = 1;
@@ -323,7 +324,12 @@
       if (!(f in ENTRIES) && !(f in ALIAS)) ALIAS[f] = word2;
     }
     for (var spelling in REVERSE_ENTRIES) {
+      var preferredWord = REVERSE_PREFER[spelling];
       REVERSE_ENTRIES[spelling].sort(function (a, b) {
+        if (preferredWord) {
+          if (a.word === preferredWord) return -1;
+          if (b.word === preferredWord) return 1;
+        }
         return b.freq - a.freq || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
       });
     }

@@ -19,6 +19,9 @@
   var hintLong = document.getElementById('hintLong');
   var directionBtn = document.getElementById('directionBtn');
   var modeSwitch = document.querySelector('.mode-switch');
+  var scanImageBtn = document.getElementById('scanImageBtn');
+  var scanImageInput = document.getElementById('scanImageInput');
+  var scanStatus = document.getElementById('scanStatus');
   var pasteBtn = document.getElementById('pasteBtn');
   var clearBtn = document.getElementById('clearBtn');
   var copyBtn = document.getElementById('copyBtn');
@@ -61,6 +64,15 @@
     toast.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
+  }
+
+  // Haptic feedback inside Telegram; silent no-op in a regular browser.
+  function haptic(kind, arg) {
+    var tg = window.SingKhmerTG;
+    if (!tg || !tg.active) return;
+    if (kind === 'impact') tg.impact(arg);
+    else if (kind === 'select') tg.select();
+    else if (kind === 'notify') tg.notify(arg);
   }
 
   // ------------------------------------------------------------------
@@ -149,6 +161,7 @@
     if (next === w.base) delete map[index];
     else map[index] = next;
 
+    haptic('impact', 'light');
     render();
 
     var btn = output.querySelector('.out-word[data-w="' + index + '"]');
@@ -184,6 +197,7 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      haptic('select');
       render();
     });
   });
@@ -234,6 +248,7 @@
     resetOverrides();
     updateDirectionUI();
     rebuildChips();
+    haptic('select');
     render();
     input.focus();
   });
@@ -285,6 +300,7 @@
       input.focus();
       input.value = text;
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      haptic('select');
       showToast('បានបិទភ្ជាប់ពីក្តារតម្បៀតខ្លី');
     }, function () {
       input.focus();
@@ -293,6 +309,99 @@
   }
 
   pasteBtn.addEventListener('click', pasteInput);
+
+  function scanImage(file) {
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      showToast('សូមជ្រើសរើសឯកសាររូបភាព');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showToast('រូបភាពធំពេក — សូមជ្រើសរើសរូបភាពក្រោម ២០ មេកាបៃ');
+      return;
+    }
+    if (!window.Tesseract) {
+      showToast('មិនអាចដំណើរការការស្កេនអក្សរបានទេ');
+      return;
+    }
+
+    var previousValue = input.value;
+    var direction = state.direction;
+    var worker;
+    scanImageBtn.disabled = true;
+    scanStatus.hidden = false;
+    scanStatus.textContent = 'កំពុងរៀបចំការស្កេន…';
+
+    function updateProgress(message) {
+      if (!message || !message.status) return;
+      var progress = typeof message.progress === 'number'
+        ? ' ' + Math.round(message.progress * 100) + '%'
+        : '';
+      scanStatus.textContent = 'កំពុងស្កេនអក្សរ…' + progress;
+    }
+
+    window.Tesseract.createWorker('khm+eng', window.Tesseract.OEM.LSTM_ONLY, {
+      workerPath: './vendor/tesseract/worker.min.js',
+      corePath: './vendor/tesseract/tesseract-core.wasm.js',
+      langPath: './vendor/tesseract/lang',
+      gzip: false,
+      logger: updateProgress
+    }).then(function (createdWorker) {
+      worker = createdWorker;
+      return worker.recognize(file);
+    }).then(function (result) {
+      if (state.direction !== direction || input.value !== previousValue) {
+        showToast('អត្ថបទបានផ្លាស់ប្តូរ — សូមស្កេនរូបភាពម្តងទៀត');
+        return;
+      }
+
+      var text = result.data.text.trim();
+      if (!text) {
+        showToast('រកមិនឃើញអក្សរក្នុងរូបភាពនេះទេ');
+        return;
+      }
+
+      var khmerCount = (text.match(/[\u1780-\u17b3\u17dc\u17dd]/g) || []).length;
+      var latinCount = (text.match(/[A-Za-z]/g) || []).length;
+      if (khmerCount > latinCount) state.direction = 'forward';
+      else if (latinCount > khmerCount) state.direction = 'reverse';
+      if (state.direction !== direction) {
+        updateDirectionUI();
+        rebuildChips();
+      }
+
+      input.value = text;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      haptic('select');
+      showToast(khmerCount > latinCount
+        ? 'រកឃើញអក្សរខ្មែរ — បានកំណត់ទិសបម្លែងដោយស្វ័យប្រវត្តិ'
+        : latinCount > khmerCount
+          ? 'រកឃើញអក្សរឡាតាំង — បានកំណត់ទិសបម្លែងដោយស្វ័យប្រវត្តិ'
+          : 'បានស្កេនអក្សរពីរូបភាពរួច');
+    }).catch(function (error) {
+      console.error('Image text scan failed:', error);
+      showToast('ស្កេនមិនបានទេ — សូមសាកល្បងជាមួយរូបភាពផ្សេង');
+    }).finally(function () {
+      Promise.resolve().then(function () {
+        return worker ? worker.terminate() : undefined;
+      }).catch(function (error) {
+        console.error('Could not stop image text scanner:', error);
+      }).then(function () {
+        scanImageBtn.disabled = false;
+        scanStatus.hidden = true;
+        scanImageInput.value = '';
+      });
+    });
+  }
+
+  scanImageBtn.addEventListener('click', function () {
+    scanImageInput.click();
+  });
+
+  scanImageInput.addEventListener('change', function () {
+    var file = scanImageInput.files && scanImageInput.files[0];
+    if (!file) return;
+    scanImage(file);
+  });
 
   // ------------------------------------------------------------------
   // Example chips
@@ -320,6 +429,7 @@
         input.value = value;
         resetOverrides();
         updateChips();
+        haptic('select');
         render();
       });
       chipsEl.appendChild(chip);
@@ -352,9 +462,11 @@
 
     function finish(ok) {
       if (!ok) {
+        haptic('notify', 'error');
         showToast('មិនអាចចម្លងដោយស្វ័យប្រវត្តិទេ — សូមជ្រើសរើសអក្សរ ហើយចម្លងដោយដៃ');
         return;
       }
+      haptic('notify', 'success');
       copyBtn.classList.add('is-copied');
       copyLabel.textContent = 'បានចម្លង';
       clearTimeout(copyTimer);
@@ -391,7 +503,6 @@
   // ------------------------------------------------------------------
   // Boot
   // ------------------------------------------------------------------
-  input.value = EXAMPLES[0];
   updateDirectionUI();
   rebuildChips();
   render();

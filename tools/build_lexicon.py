@@ -95,6 +95,7 @@ PREFER = {
     "សម្រស់": "samros", "ដង": "dang", "ច្បាស់": "chbas", "ប្រភេទ": "prophet",
     "គ្រឿង": "kroeang", "ការពារ": "karopear", "ជួប": "chuob", "ទេស": "tes",
     "ពាន": "pean", "ពាក់": "peak", "ស្ថិត": "sthet", "ខ្ពស់": "kpous", "យោង": "young",
+    "ហត់": "hot",
     # everyday chat vocabulary
     "សួស្តី": "sursdey", "សួស្ដី": "sursdey", "អរគុណ": "arkun", "សូមអរគុណ": "som arkun",
     "សុខសប្បាយ": "sok sabay", "សប្បាយ": "sabay", "សុខភាព": "sokhapheap",
