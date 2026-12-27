@@ -197,6 +197,7 @@
               </div>
 
               <p class="wd-note" id="wordNote" hidden></p>
+              <p class="db-status" id="dbStatus" role="status" aria-live="polite">កំពុងទាក់ទង…</p>
               <div class="wd-preview is-empty" id="wordPreview" aria-live="polite">
                 មើលជាមុន៖ វាយអក្សរខ្មែរ និងស៊ីងខ្មែរខាងលើ
               </div>
@@ -241,7 +242,8 @@
         </div>
 
         <p class="admin-footnote">
-          ពាក្យត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះតែប៉ុណ្ណោះ (localStorage)។
+          ពាក្យបានផ្ទុកនៅ <span id="dbStatus">កំពុងទាក់ទង…</span>។
+          ព្រោះពាក្យនាំទៅកម្មវិធីបម្លែងទាំងអនុគ្រោះ។
           ចុច «សាក» ដើម្បីបើកពាក្យនោះក្នុងកម្មវិធីបម្លែង។
         </p>
       </section>
@@ -267,6 +269,8 @@
 
     <script src="assets/js/lexicon.js"></script>
     <script src="assets/js/engine.js"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/database.js"></script>
     <script src="assets/js/admin.js"></script>
   </body>
 </html>

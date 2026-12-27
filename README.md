@@ -20,8 +20,8 @@ An offline-first web app that converts Khmer script to romanized chat Khmer and 
 
 - វចនានុក្រម ~៩,៣០០ ពាក្យ + ការបំបែកពាក្យដោយ DP (ពាក្យផ្សំដូចជា `សាលារៀន`, `ថ្ងៃនេះ` ត្រូវបានផ្គុំដោយស្វ័យប្រវត្តិ)
 - ពាក្យក្រៅបញ្ជី → សរសេរតាមក្បួនបញ្ចេញសំឡេង ហើយសម្គាល់ដោយបន្ទាត់ចុចក្រោមពណ៌ (ចុចដើម្បីប្តូរបានដែរ)
-- វចនានុក្រមផ្ទាល់ខ្លួន (សម្រាប់អ្នកគ្រប់គ្រងតែប៉ុណ្ណោះ)៖ ទំព័រ `admin.html` មានលេខសម្ងាត់ការពារ ហើយអាចបន្ថែម កែ លុប ឬសាកពាក្យថ្មីៗបាន។ ពាក្យរក្សាទុកក្នុង `localStorage` ក្រោម key `singkhmer.customWords.v1` ហើយទំព័របម្លែងអានវាដោយស្វ័យប្រវត្តិ (រួមទាំងពេលបើកពី tab ផ្សេង)។ ពាក្យផ្ទាល់ខ្លួនអាចជំនួសពាក្យក្នុងវចនានុក្រមដើម ហើយបង្ហាញពណ៌ខៀវបៃតងក្នុងលទ្ធផល។ ពាក្យដែលមានចន្លោះ (ឧ. `sala rean`) ត្រូវបានផ្គូផ្គងជាឃ្លាពេលបម្លែងត្រឡប់។
-  - លេខសម្ងាត់ និងទិន្នន័យពាក្យស្ថិតនៅក្នុង browser តែប៉ុណ្ណោះ (client-side) — មិនមែនជាសុវត្ថិភាពម៉ាស៊ីនមេទេ ហើយពាក្យដែលបន្ថែមនឹងឃើញតែលើឧបករណ៍/browser នោះប៉ុណ្ណោះ។ បើចង់ឱ្យអ្នកទស្សនាទាំងអស់ឃើញ ត្រូវបញ្ចូលពាក្យទៅ `assets/js/lexicon.js` (តាម `tools/build_lexicon.py`) ឬដាក់ backend ចែករំលែក។
+- វចនានុក្រមផ្ទាល់ខ្លួន (អ្នកគ្រប់គ្រង)៖ ទំព័រ `admin.html` មានលេខសម្ងាត់ការពារ ហើយអាចបន្ថែម កែ លុប ឬសាកពាក្យថ្មីៗបាន៖ ពាក្យកំពុងផ្ទុកនៅ Supabase (បើកការដ្ឋាន `assets/js/supabase-config.js`) ហើយបានផ្ទុកនៅ `localStorage` ក្រោម key `singkhmer.customWords.v1` នៅពេលខ្វត់ ឬមិនអាចទាក់ទង។ ទំព័របម្លែងអានពាក្យទាំងនេះដោយស្វ័យប្រវត្តិ រួមទាំងពី tab ផ្សេង។ ពាក្យផ្ទាល់ខ្លួនអាចជំនួសពាក្យក្នុងវចនានុក្រមដើម ហើយបង្ហាញពណ៌ខៀវបៃតងក្នុងលទ្ធផល។ ពាក្យដែលមានចន្លោះ (ឧ. `sala rean`) ត្រូវបានផ្គូផ្គងជាឃ្លាពេលបម្លែងត្រឡប់។
+- លេខសម្ងាត់ និងទិន្នន័យពាក្យស្ថិតនៅក្នុង browser តែប៉ុណ្ណោះ (client-side) — មិនមែនជាសុវត្ថិភាពម៉ាស៊ីនមេទេ ហើយពាក្យដែលបន្ថែមនឹងឃើញតែលើឧបករណ៍/browser នោះប៉ុណ្ណោះ លុសល្មមថាបានផ្ទុកនៅ Supabase (បើកការដ្ឋាន)។ បើចង់ឱ្យអ្នកទស្សនាទាំងអស់ឃើញ ត្រូវបញ្ចូលពាក្យទៅ `assets/js/lexicon.js` (តាម `tools/build_lexicon.py`) ឬដាក់ backend ចែករំលែក។
 - បម្លែងត្រឡប់ស៊ីងខ្មែរ → ខ្មែរ តាមវចនានុក្រម; ពាក្យដែលរកមិនឃើញនៅដដែល
 - ស្កេន និងរកឃើញអក្សរខ្មែរ ឬឡាតាំងពីរូបភាពក្នុងឧបករណ៍ ដោយប្រើ Tesseract.js; កំណត់ទិសបម្លែងតាមអក្សរដែលរកឃើញ ហើយមិនបញ្ជូនរូបភាពទៅម៉ាស៊ីនមេទេ
 - សញ្ញាវណ្ណយុត្តិខ្មែរ៖ `។ → .`, `៕ → !`, `៖ → :`, `៘៙៚ → ...`, `ៗ → 2`
@@ -44,9 +44,12 @@ sing-khmer/
 │   ├── js/
 │   │   ├── app.js             # UI glue របស់ទំព័របម្លែង
 │   │   ├── admin.js           # លេខសម្ងាត់ + តក្កវិជ្ជាវចនានុក្រមផ្ទាល់ខ្លួន
+│   │   ├── database.js        # Data layer: Supabase REST (បើក) ឬ localStorage
+│   │   ├── supabase-config.js # URL + anon key របស់គម្រោង Supabase (ទទួលទាន់)
 │   │   ├── engine.js          # Engine (segmenter, romanizer, reverse)
 │   │   └── lexicon.js         # វចនានុក្រម (generate ដោយ tools/build_lexicon.py)
 │   └── fonts/                 # Moul, Kantumruy Pro, Space Grotesk (woff2)
+├── supabase/schema.sql        # Table + RLS សម្រាប់ការផ្ទុកពាក្យច្រើន
 ├── vendor/tesseract/          # Tesseract.js + WASM + ទិន្នន័យភាសា OCR
 ├── tools/build_lexicon.py     # Script សាងសង់ assets/js/lexicon.js
 ├── tests/                     # ការសាកល្បង (node --test tests/*.test.js)
@@ -61,6 +64,9 @@ sing-khmer/
 | `assets/css/admin.css` | រចនាប័ទ្មទំព័រអ្នកគ្រប់គ្រង (ប្រើ tokens ពី `styles.css`) |
 | `assets/js/app.js` | UI glue៖ render លទ្ធផល, ចុចប្តូរពាក្យ, mode, ចម្លង, ឧទាហរណ៍ |
 | `assets/js/admin.js` | លេខសម្ងាត់ (`ADMIN_PASSCODE`) និងតក្កវិជ្ជាវចនានុក្រមផ្ទាល់ខ្លួន |
+| `assets/js/database.js` | Data layer — Supabase REST ពេលកំណត់ព័ត៌មាន ដើម្បី `localStorage` ពេលខ្វត់; merge, upsert, delete, clear |
+| `assets/js/supabase-config.js` | `url` និង `anonKey` របស់គម្រោង Supabase — ទទួលទាន់ = ដំណើរការផ្ទុកពាក្យច្រើន |
+| `supabase/schema.sql` | Table `singkhmer_words` + trigger `updated_at` + policy RLS (select ដល់អ្នកទាំងអស់, write តាម `authenticated`) |
 | `assets/js/engine.js` | Engine៖ segmenter, rule-based romanizer, reverse dictionary, renderer, `window.SingKhmerEngine` |
 | `assets/js/lexicon.js` | វចនានុក្រមដែល generate ដោយ `tools/build_lexicon.py` (កុំកែដោយដៃ) |
 | `assets/fonts/` | Moul, Kantumruy Pro, Space Grotesk (woff2, ក្នុងស្រុក) |
@@ -96,6 +102,20 @@ python3 tools/build_lexicon.py \
   --seed   /path/to/M0nGKol/singkhmer \
   --loeun  /path/to/Khmer-Loeun
 ```
+
+## ការដំឡើង Supabase (ផ្ទុកពាក្យច្រើន)
+
+1. បង្កើត project នៅ [supabase.com] ហើយចម្លង **Project URL** និង **anon key** ពី
+   Settings → API។
+2. ដំណើកទិន្នន័យ៖ ចម្លង `supabase/schema.sql` ទៅ SQL editor ឬ `supabase db push`។
+3. ដំឡើងតម្លៃក្នុង `assets/js/supabase-config.js` (`url` និង `anonKey`)។
+4. ផ្ទុក `admin.html` និង `index.html` នៅក្នុង project ដូចគ្នា (GitHub Pages,
+   Netlify, hayក្នុង folder ដែលមាន HTTPS) — `file://` ក៏ដែរ ប្រសិនបើមិនចាប់អាក្រហ្មចាប់ផ្តើម។
+5. ពាក្យថ្មីនឹងបង្ហាញនៅ `admin.html` ជាពណ៌សូទ្ប បើមិនអាចទាក់ទង Supabase
+   បាន (រក្សាទុកនៅក្នុង browser)។ ពេលមានអាសយដ្ឋាន វានឹងបម្លាំងមកវិញ។
+
+ការសាកល្បង៖ `node --test tests/database.test.js tests/admin-write.test.js`
+(ជាមួយ `tests/fake-backend-flow.js` សម្រាប់ flow ពេលមានម៉ូឌែម Supabase)។
 
 ## ទិន្នន័យ និងអាជ្ញាបណ្ណ
 

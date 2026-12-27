@@ -150,6 +150,37 @@
   text-align: center;
 }
 
+/* Connection pill under the word form: green when remote, amber when browser-only. */
+.db-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 7px 12px;
+  border: 1.5px solid rgba(20, 119, 107, 0.35);
+  border-radius: 999px;
+  background: rgba(20, 119, 107, 0.1);
+  color: #14776b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.db-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.db-status.is-offline {
+  border-color: rgba(200, 58, 20, 0.35);
+  background: rgba(200, 58, 20, 0.08);
+  color: #8a3a10;
+}
+
 /* --------------------------------------------------------------------------
    Word form + saved list
    -------------------------------------------------------------------------- */

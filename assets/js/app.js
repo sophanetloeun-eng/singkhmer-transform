@@ -446,12 +446,26 @@
   }
 
   // ------------------------------------------------------------------
-  // Custom words (managed on the separate admin page, read-only here)
+  // Custom words (shared with the admin page via Supabase when configured,
+  // otherwise this device's localStorage)
   // ------------------------------------------------------------------
   var STORAGE_KEY = 'singkhmer.customWords.v1';
+  var DB = window.SingKhmerDB;
+
+  function applyWords(list) {
+    E.clearWords();
+    var clean = (list || []).filter(function (w) {
+      return w && w.kh && w.readable;
+    });
+    if (clean.length) E.setWords(clean);
+  }
 
   function loadCustomWords() {
     try {
+      if (DB && DB.isConfigured && DB.isConfigured()) {
+        DB.load().then(function (list) { applyWords(list); });
+        return;
+      }
       E.clearWords();
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
@@ -471,6 +485,18 @@
     render();
   });
 
+  // Backend is back after an offline edit: refresh the shared list.
+  window.addEventListener('online', loadCustomWords);
+  window.addEventListener('focus', function () {
+    if (DB && DB.isConfigured && DB.isConfigured()) {
+      DB.load().then(function () {
+        resetOverrides();
+        rebuildChips();
+        render();
+      });
+    }
+  });
+
   // The admin page hands a word over to try it: index.html?q=<word>
   function applyWordFromQuery() {
     var q = null;
@@ -487,6 +513,7 @@
     try {
       window.history.replaceState(null, '', window.location.pathname + window.location.hash);
     } catch (error) {}
+    return q;
   }
 
   // ------------------------------------------------------------------
@@ -631,8 +658,34 @@
   updateDirectionUI();
   rebuildChips();
   render();
+
+  // If the backend was still loading when the page painted, re-render once the
+  // remote rows arrive so the translator includes shared words.
+  if (DB && DB.isConfigured && DB.isConfigured()) {
+    DB.load().then(function () {
+      if (DB.getStatus().source === 'supabase') {
+        resetOverrides();
+        rebuildChips();
+        render();
+      }
+    });
+  }
+
   applyWordFromQuery();
   updateActiveNav();
+
+  // If the backend was still loading when the page painted, re-render once the
+  // remote rows arrive so the translator includes shared words. A word handed
+  // over by the admin page (?q=) must not be overwritten by that refresh.
+  if (DB && DB.isConfigured && DB.isConfigured()) {
+    DB.load().then(function () {
+      if (DB.getStatus().source !== 'supabase') return;
+      if (applyWordFromQuery() !== null) return;
+      resetOverrides();
+      rebuildChips();
+      render();
+    });
+  }
 
   // Debug / test hook (harmless in production).
   window.SingKhmerApp = {

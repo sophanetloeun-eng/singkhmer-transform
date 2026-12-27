@@ -12,6 +12,12 @@
 
   var STORAGE_KEY = 'singkhmer.customWords.v1';
   var SESSION_KEY = 'singkhmer.adminUnlocked.v1';
+  var DB = window.SingKhmerDB;
+
+  var STATUS_LABELS = {
+    supabase: 'Connected to Supabase',
+    local: 'Saved on this device only'
+  };
 
   var E = window.SingKhmerEngine;
   if (!E) return;
@@ -69,10 +75,22 @@
   }
 
   // ------------------------------------------------------------------
-  // Storage
+  // Storage (Supabase when configured, localStorage otherwise)
   // ------------------------------------------------------------------
+  function applyWords(list) {
+    E.clearWords();
+    var clean = (list || []).filter(function (w) {
+      return w && w.kh && w.readable;
+    });
+    if (clean.length) E.setWords(clean);
+  }
+
   function loadCustomWords() {
     try {
+      if (DB && DB.isConfigured && DB.isConfigured()) {
+        DB.load().then(function (list) { applyWords(list); });
+        return;
+      }
       E.clearWords();
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
@@ -83,13 +101,22 @@
     }
   }
 
-  function saveCustomWords() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(E.listWords()));
-      return true;
-    } catch (error) {
-      return false;
-    }
+  // Connection pill shown under the form. Reads the shared data layer so the
+  // admin page can never claim "saved" when the write went to the browser only.
+  var connectionNote = document.getElementById('dbStatus');
+
+  function renderConnectionNote() {
+    if (!connectionNote) return;
+    var status = DB && DB.getStatus ? DB.getStatus() : { source: 'local' };
+    connectionNote.textContent = STATUS_LABELS[status.source] || STATUS_LABELS.local;
+    connectionNote.classList.toggle('is-offline', status.source !== 'supabase');
+  }
+
+  function refresh() {
+    loadCustomWords();
+    renderWordList();
+    updateDialogUI();
+    renderConnectionNote();
   }
 
   // ------------------------------------------------------------------
@@ -372,12 +399,12 @@
       delBtn.title = 'លុបពាក្យនេះចេញពីបញ្ជី';
       delBtn.addEventListener('click', function () {
         if (!E.removeWord(item.kh)) return;
-        var saved = saveCustomWords();
-        renderWordList();
-        updateDialogUI();
-        showToast(saved
-          ? 'បានលុប «' + item.kh + '» ចេញពីបញ្ជី'
-          : 'បានលុប «' + item.kh + '» សម្រាប់វគ្គនេះ');
+        DB.remove(item.kh).then(function (result) {
+          refresh();
+          showToast(result.ok
+            ? 'បានលុប «' + item.kh + '» ចេញពីបញ្ជី'
+            : 'បានលុប «' + item.kh + '» នៅក្នុងកម្មវិធីនេះ — រាប់អានសម្រាប់បញ្ជាក់');
+        });
       });
 
       actions.appendChild(tryBtn);
@@ -419,16 +446,22 @@
       field.focus();
       return;
     }
-    var saved = saveCustomWords();
-    renderWordList();
-    var kh = result.entry.kh;
-    resetWordForm();
-    showToast(saved
-      ? (result.updated
-          ? 'បានកែ «' + kh + '» រួចរាល់'
-          : 'បានបន្ថែម «' + kh + '» ទៅវចនានុក្រម')
-      : 'បានបន្ថែមសម្រាប់វគ្គនេះ — កម្មវិធីរុករកមិនអនុញ្ញាតឱ្យចងចាំទេ');
-    wordKhmer.focus();
+    DB.upsert({ kh: wordKhmer.value, readable: wordReadable.value, short: wordShort.value })
+      .then(function (result) {
+        if (!result.ok) {
+          showWordError(DIALOG_ERRORS[result.error] || 'សូមពិនិត្យពាក្យម្តងទៀត');
+          return;
+        }
+        refresh();
+        var kh = result.entry.kh;
+        resetWordForm();
+        showToast(result.source === 'supabase'
+          ? (result.updated
+              ? 'បានកែ «' + kh + '» រួចរាល់ — បានផ្ទុកក្នុង Supabase'
+              : 'បានបន្ថែម «' + kh + '» ទៅវចនានុក្រម — បានផ្ទុកក្នុង Supabase')
+          : 'បានបន្ថែម «' + kh + '» សម្រាប់កម្មវិធីនេះ — មិនអាចទាក់ទង Supabase បាន');
+        wordKhmer.focus();
+      });
   });
 
   wordClearAll.addEventListener('click', function () {
@@ -439,27 +472,33 @@
       clearArmTimer = setTimeout(disarmClearAll, 3500);
       return;
     }
-    E.clearWords();
-    var saved = saveCustomWords();
-    renderWordList();
-    updateDialogUI();
-    showToast(saved
-      ? 'បានលុបពាក្យផ្ទាល់ខ្លួនទាំងអស់'
-      : 'បានលុបពាក្យផ្ទាល់ខ្លួនសម្រាប់វគ្គនេះ');
+    DB.clear().then(function (result) {
+      refresh();
+      showToast(result.ok
+        ? 'បានលុបពាក្យផ្ទាល់ខ្លួនទាំងអស់'
+        : 'បានលុបនៅក្នុងកម្មវិធីនេះ — មិនអាចលុបនៅ Supabase បាន');
+    });
   });
 
   // Keep other open admin tabs in sync.
   window.addEventListener('storage', function (ev) {
     if (ev.key !== null && ev.key !== STORAGE_KEY) return;
-    loadCustomWords();
-    renderWordList();
-    updateDialogUI();
+    refresh();
+  });
+
+  // Refresh the connection pill and the list when the backend comes back.
+  window.addEventListener('online', refresh);
+  window.addEventListener('focus', function () {
+    if (DB && DB.isConfigured && DB.isConfigured()) {
+      DB.load().then(function () { refresh(); });
+    }
   });
 
   // ------------------------------------------------------------------
   // Boot
   // ------------------------------------------------------------------
   loadCustomWords();
+  renderConnectionNote();
   if (isUnlocked()) showApp();
   else showGate();
 
