@@ -81,6 +81,13 @@
   function wordTitle(w) {
     var pos = w.choices.indexOf(w.out);
     var text = w.kh + '  →  ' + w.out;
+    if (w.custom) {
+      text += '  ·  ពាក្យផ្ទាល់ខ្លួន';
+      if (w.choices.length > 1) {
+        text += '  ·  ចុចដើម្បីប្តូរ (' + toKhmerDigits(pos + 1) + '/' + toKhmerDigits(w.choices.length) + ')';
+      }
+      return text;
+    }
     if (w.unknown) text = w.kh + '  →  ' + w.out + '  ·  ពាក្យក្រៅបញ្ជី សរសេរតាមក្បួនបញ្ចេញសំឡេង';
     if (w.choices.length > 1) {
       text += '  ·  ចុចដើម្បីប្តូរ (' + toKhmerDigits(pos + 1) + '/' + toKhmerDigits(w.choices.length) + ')';
@@ -110,7 +117,8 @@
           btn.className = 'out-word' +
             (w.overridden ? ' is-alt' : '') +
             (w.unknown ? ' is-guess' : '') +
-            (w.choices.length <= 1 && !w.unknown ? ' is-single' : '');
+            (w.custom ? ' is-custom' : '') +
+            (w.choices.length <= 1 ? ' is-single' : '');
           btn.setAttribute('data-w', String(p.i));
           btn.textContent = p.s;
           btn.title = wordTitle(w);
@@ -438,6 +446,50 @@
   }
 
   // ------------------------------------------------------------------
+  // Custom words (managed on the separate admin page, read-only here)
+  // ------------------------------------------------------------------
+  var STORAGE_KEY = 'singkhmer.customWords.v1';
+
+  function loadCustomWords() {
+    try {
+      E.clearWords();
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) E.setWords(parsed);
+    } catch (error) {
+      // Storage may be unavailable (private mode, file://) or hold corrupt data.
+    }
+  }
+
+  // Keep open tabs in sync when words are changed on the admin page.
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== null && ev.key !== STORAGE_KEY) return;
+    loadCustomWords();
+    resetOverrides();
+    rebuildChips();
+    render();
+  });
+
+  // The admin page hands a word over to try it: index.html?q=<word>
+  function applyWordFromQuery() {
+    var q = null;
+    try {
+      q = new URLSearchParams(window.location.search).get('q');
+    } catch (error) {
+      q = null;
+    }
+    if (q === null || q === '') return;
+    input.value = q;
+    resetOverrides();
+    updateChips();
+    render();
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    } catch (error) {}
+  }
+
+  // ------------------------------------------------------------------
   // Copy
   // ------------------------------------------------------------------
   function legacyCopy(text) {
@@ -490,28 +542,104 @@
   copyBtn.addEventListener('click', copyOutput);
 
   // ------------------------------------------------------------------
+  // Nav bar: highlight the section currently in view
+  // ------------------------------------------------------------------
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.main-nav .nav-link[href^="#"]')
+  );
+  var navSections = navLinks.map(function (link) {
+    return document.getElementById(link.getAttribute('href').slice(1));
+  });
+  var navRaf = 0;
+  var navClickLock = false;
+  var navClickTimer = 0;
+
+  function setActiveNav(id) {
+    navLinks.forEach(function (link, index) {
+      var active = !!navSections[index] && navSections[index].id === id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function updateActiveNav() {
+    navRaf = 0;
+    if (navClickLock) return;
+    var current = null;
+    for (var i = 0; i < navSections.length; i++) {
+      if (!navSections[i]) continue;
+      if (navSections[i].getBoundingClientRect().top <= window.innerHeight * 0.4) {
+        current = navSections[i];
+      }
+    }
+    var doc = document.documentElement;
+    var canScroll = doc.scrollHeight > window.innerHeight + 4;
+    if (canScroll && window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      current = navSections[navSections.length - 1];
+    }
+    if (!current) current = navSections[0];
+    if (current) setActiveNav(current.id);
+  }
+
+  function queueActiveNav() {
+    if (navRaf || navClickLock) return;
+    navRaf = window.requestAnimationFrame(updateActiveNav);
+  }
+
+  function releaseNavClick() {
+    if (!navClickLock) return;
+    navClickLock = false;
+    clearTimeout(navClickTimer);
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = link.getAttribute('href').slice(1);
+      if (!document.getElementById(id)) return;
+      // Keep the clicked link active while the page smooth-scrolls to it.
+      setActiveNav(id);
+      navClickLock = true;
+      clearTimeout(navClickTimer);
+      navClickTimer = setTimeout(releaseNavClick, 900);
+    });
+  });
+
+  if (navLinks.length) {
+    window.addEventListener('scroll', queueActiveNav, { passive: true });
+    window.addEventListener('resize', queueActiveNav);
+    document.addEventListener('scrollend', releaseNavClick);
+  }
+
+  // ------------------------------------------------------------------
   // Brand link: back to top without touching the URL hash
   // ------------------------------------------------------------------
   var brand = document.querySelector('.brand');
   if (brand) {
     brand.addEventListener('click', function (ev) {
       ev.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
 
   // ------------------------------------------------------------------
   // Boot
   // ------------------------------------------------------------------
+  loadCustomWords();
   updateDirectionUI();
   rebuildChips();
   render();
+  applyWordFromQuery();
+  updateActiveNav();
 
   // Debug / test hook (harmless in production).
   window.SingKhmerApp = {
     state: state,
     render: render,
     cycleWord: cycleWord,
+    reloadCustomWords: loadCustomWords,
     setInput: function (text) { input.value = text; resetOverrides(); updateChips(); render(); }
   };
 })();

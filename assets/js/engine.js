@@ -283,41 +283,69 @@
   var MAX_WORD_LEN = 1;
   var WORD_COUNT = 0;
 
-  (function buildLexicon() {
-    for (var w in RAW_LEXICON) {
-      if (!Object.prototype.hasOwnProperty.call(RAW_LEXICON, w)) continue;
-      var raw = RAW_LEXICON[w];
-      if (!raw || !raw[1]) continue;
-      var readable = raw[1];
-      var shortForm = raw[2] || readable;
-      var alts = raw[3] ? raw[3].split('|').filter(Boolean) : [];
+  // User-added words live alongside the built-in lexicon (the UI layer persists
+  // them with listWords/setWords). They always win segmentation and reverse lookup.
+  var CUSTOM = Object.create(null);
+  var CUSTOM_ORDER = [];
+  var CUSTOM_PHRASES = [];
+  var CUSTOM_FREQ = 1000000000;
+  var CUSTOM_LOGPROB = -0.7;
+
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function rebuildLexicon() {
+    ENTRIES = Object.create(null);
+    ALIAS = Object.create(null);
+    REVERSE_ENTRIES = Object.create(null);
+    CUSTOM_PHRASES = [];
+    TOTAL_FREQ = 0;
+    MAX_WORD_LEN = 1;
+    WORD_COUNT = 0;
+
+    function register(word, freq, readable, shortForm, alts, custom) {
       var choices = [];
       [readable, shortForm].concat(alts).forEach(function (v) {
         if (v && choices.indexOf(v) === -1) choices.push(v);
       });
-      ENTRIES[w] = {
-        word: w,
-        freq: Math.max(1, raw[0] | 0),
-        readable: readable,
-        short: shortForm,
-        alts: alts,
-        choices: choices,
-        logp: 0
+      ENTRIES[word] = {
+        word: word, freq: freq, readable: readable, short: shortForm,
+        alts: alts, choices: choices, logp: 0, custom: !!custom
       };
       choices.forEach(function (spelling) {
         var key = spelling.toLowerCase();
         if (!REVERSE_ENTRIES[key]) REVERSE_ENTRIES[key] = [];
-        REVERSE_ENTRIES[key].push({ word: w, freq: Math.max(1, raw[0] | 0) });
+        REVERSE_ENTRIES[key].push({ word: word, freq: freq });
+        if (custom && /\s/.test(key) && CUSTOM_PHRASES.indexOf(key) === -1) {
+          CUSTOM_PHRASES.push(key);
+        }
       });
-      TOTAL_FREQ += Math.max(1, raw[0] | 0);
-      WORD_COUNT++;
-      var len = Array.from(w).length;
+      var len = Array.from(word).length;
       if (len > MAX_WORD_LEN) MAX_WORD_LEN = len;
+    }
+
+    for (var w in RAW_LEXICON) {
+      if (!hasOwn(RAW_LEXICON, w)) continue;
+      var raw = RAW_LEXICON[w];
+      if (!raw || !raw[1]) continue;
+      var freq = Math.max(1, raw[0] | 0);
+      register(w, freq, raw[1], raw[2] || raw[1], raw[3] ? raw[3].split('|').filter(Boolean) : [], false);
+      TOTAL_FREQ += freq;
     }
     LOG_TOTAL = Math.log(TOTAL_FREQ + 1);
     for (var word in ENTRIES) {
       ENTRIES[word].logp = Math.log(ENTRIES[word].freq + 1) - LOG_TOTAL;
     }
+    for (var ci = 0; ci < CUSTOM_ORDER.length; ci++) {
+      var c = CUSTOM[CUSTOM_ORDER[ci]];
+      if (!c) continue;
+      register(c.kh, CUSTOM_FREQ, c.readable, c.short, [], true);
+      ENTRIES[c.kh].logp = CUSTOM_LOGPROB;
+    }
+    CUSTOM_PHRASES.sort(function (a, b) { return b.length - a.length; });
+    for (var counted in ENTRIES) WORD_COUNT++;
+
     // Orthographic twins (subscript ta/da, ឲ/ឱ) resolve to an existing entry.
     for (var word2 in ENTRIES) {
       var f = foldKey(word2);
@@ -333,13 +361,106 @@
         return b.freq - a.freq || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0);
       });
     }
-  })();
+  }
+  rebuildLexicon();
 
   function lookup(word) {
     var e = ENTRIES[word];
     if (e) return e;
     var alias = ALIAS[foldKey(word)];
     return alias ? ENTRIES[alias] : null;
+  }
+
+  // ----------------------------------------------------------------------
+  // 3b. Custom words (personal dictionary)
+  // ----------------------------------------------------------------------
+  var KHMER_WORD_RE = /^[\u1780-\u17d3\u17dc\u17dd]+$/;
+  var SING_WORD_RE = /^[A-Za-z][A-Za-z'’]*(?:\s+[A-Za-z][A-Za-z'’]*)*$/;
+
+  function cleanKhmerWord(word) {
+    return normalizeKhmer(String(word == null ? '' : word)).trim();
+  }
+
+  function cleanSpelling(text) {
+    return String(text == null ? '' : text).trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  /** True when the word already exists in the built-in dictionary (directly or as an orthographic twin). */
+  function isBuiltinWord(word) {
+    var kh = cleanKhmerWord(word);
+    if (!kh || !KHMER_WORD_RE.test(kh)) return false;
+    if (hasOwn(RAW_LEXICON, kh) && RAW_LEXICON[kh] && RAW_LEXICON[kh][1]) return true;
+    var f = foldKey(kh);
+    if (hasOwn(RAW_LEXICON, f) && RAW_LEXICON[f] && RAW_LEXICON[f][1]) return true;
+    for (var w in RAW_LEXICON) {
+      if (hasOwn(RAW_LEXICON, w) && RAW_LEXICON[w] && RAW_LEXICON[w][1] && foldKey(w) === f) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Add (or update) a custom word. `readable` is required; `short` defaults to it.
+   * Returns { ok: true, updated, entry } or { ok: false, error }.
+   */
+  function addWord(word, options) {
+    options = options || {};
+    var kh = cleanKhmerWord(word);
+    if (!kh) return { ok: false, error: 'empty-word' };
+    if (!KHMER_WORD_RE.test(kh)) return { ok: false, error: 'invalid-word' };
+    var readable = cleanSpelling(options.readable);
+    if (!readable) return { ok: false, error: 'empty-readable' };
+    if (!SING_WORD_RE.test(readable)) return { ok: false, error: 'invalid-readable' };
+    var rawShort = cleanSpelling(options.short);
+    var shortForm = rawShort || readable;
+    if (rawShort && !SING_WORD_RE.test(shortForm)) return { ok: false, error: 'invalid-short' };
+    var updated = hasOwn(CUSTOM, kh);
+    CUSTOM[kh] = { kh: kh, readable: readable, short: shortForm };
+    if (!updated) CUSTOM_ORDER.push(kh);
+    rebuildLexicon();
+    return { ok: true, updated: updated, entry: { kh: kh, readable: readable, short: shortForm } };
+  }
+
+  function removeWord(word) {
+    var kh = cleanKhmerWord(word);
+    if (!hasOwn(CUSTOM, kh)) return false;
+    delete CUSTOM[kh];
+    CUSTOM_ORDER.splice(CUSTOM_ORDER.indexOf(kh), 1);
+    rebuildLexicon();
+    return true;
+  }
+
+  function clearWords() {
+    CUSTOM = Object.create(null);
+    CUSTOM_ORDER = [];
+    rebuildLexicon();
+  }
+
+  function listWords() {
+    return CUSTOM_ORDER.map(function (kh) {
+      var c = CUSTOM[kh];
+      return { kh: c.kh, readable: c.readable, short: c.short };
+    });
+  }
+
+  /** Replace the whole custom dictionary (used when restoring from storage). */
+  function setWords(list) {
+    CUSTOM = Object.create(null);
+    CUSTOM_ORDER = [];
+    if (Array.isArray(list)) {
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!item) continue;
+        var kh = cleanKhmerWord(item.kh != null ? item.kh : item.word);
+        var readable = cleanSpelling(item.readable);
+        var shortForm = cleanSpelling(item.short) || readable;
+        if (!KHMER_WORD_RE.test(kh) || !SING_WORD_RE.test(readable) || !SING_WORD_RE.test(shortForm)) continue;
+        if (hasOwn(CUSTOM, kh)) continue;
+        CUSTOM[kh] = { kh: kh, readable: readable, short: shortForm };
+        CUSTOM_ORDER.push(kh);
+      }
+    }
+    rebuildLexicon();
+    return listWords();
   }
 
   var UNKNOWN_PENALTY = -26;
@@ -694,7 +815,8 @@
         choices: t.choices,
         base: base,
         unknown: !!t.unknown,
-        overridden: t.overridden
+        overridden: t.overridden,
+        custom: !!(t.entry && t.entry.custom)
       });
       if (t.unknown) unknownCount++;
     }
@@ -714,15 +836,34 @@
     };
   }
 
+  var LATIN_WORD_RE = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
   /**
    * Convert romanized Sing Khmer back to its most common dictionary match.
    * Unmatched roman words are kept as typed; ambiguous spellings prefer frequency.
+   * Custom spellings that contain spaces are matched as whole phrases first.
    */
   function reverse(text) {
     var normalized = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
     var words = 0;
     var unknown = 0;
-    var output = normalized.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, function (spelling) {
+    var output = normalized;
+    if (CUSTOM_PHRASES.length) {
+      var phraseRe = new RegExp('(^|[^A-Za-z])(' + CUSTOM_PHRASES.map(function (p) {
+        return escapeRegExp(p).replace(/ +/g, '\\s+');
+      }).join('|') + ')(?=$|[^A-Za-z])', 'gi');
+      output = output.replace(phraseRe, function (match, lead, phrase) {
+        var matches = REVERSE_ENTRIES[phrase.toLowerCase().replace(/\s+/g, ' ')];
+        if (!matches || !matches.length) return match;
+        words++;
+        return lead + matches[0].word;
+      });
+    }
+    output = output.replace(LATIN_WORD_RE, function (spelling) {
       var matches = REVERSE_ENTRIES[spelling.toLowerCase()];
       if (!matches) {
         unknown++;
@@ -753,7 +894,15 @@
     segment: segmentKhmer,
     normalize: normalizeKhmer,
     lookup: lookup,
-    stats: function () { return { words: WORD_COUNT, totalFreq: TOTAL_FREQ, maxLen: MAX_WORD_LEN }; }
+    addWord: addWord,
+    removeWord: removeWord,
+    clearWords: clearWords,
+    listWords: listWords,
+    setWords: setWords,
+    isBuiltin: isBuiltinWord,
+    stats: function () {
+      return { words: WORD_COUNT, totalFreq: TOTAL_FREQ, maxLen: MAX_WORD_LEN, custom: CUSTOM_ORDER.length };
+    }
   };
 
   root.SingKhmerEngine = api;

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>វចនានុក្រមផ្ទាល់ខ្លួន — ស៊ីងខ្មែរ</title>
+    <meta name="theme-color" content="#F3EAD8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1B3A'/%3E%3Cpath d='M16 24h26l-7-7m7 7-7 7' stroke='%23F5B93B' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l7 7m-7-7 7-7' stroke='%23F25C2A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+  </head>
+  <body class="admin-page">
+    <div class="backdrop" aria-hidden="true">
+      <span class="ghost-glyph">ក</span>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-start">
+        <a class="brand" href="index.html" aria-label="ស៊ីងខ្មែរ — ទៅកម្មវិធីបម្លែង">
+          <span class="brand-mark" aria-hidden="true">ស</span>
+          <span class="brand-text">
+            <span class="brand-name">ស៊ីងខ្មែរ</span>
+            <span class="brand-sub">KHMER → SING KHMER</span>
+          </span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="ម៉ឺនុយមេ">
+        <a class="nav-link" href="index.html">បម្លែង</a>
+        <a class="nav-link is-active" href="admin.html" aria-current="page"
+          >គ្រប់គ្រង</a
+        >
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="admin-lock-btn" id="adminLockBtn" hidden>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="11" width="16" height="10" rx="2.5" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span>ចាកចេញ</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-gate" id="adminGate" aria-labelledby="adminGateTitle">
+        <form class="admin-gate-card" id="adminGateForm" novalidate>
+          <span class="admin-lock-badge" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="11" width="16" height="10" rx="2.5" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              <circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <p class="wd-eyebrow">តំបន់អ្នកគ្រប់គ្រង</p>
+          <h1 id="adminGateTitle">វចនានុក្រមផ្ទាល់ខ្លួន</h1>
+          <p class="admin-gate-sub">
+            បញ្ចូលលេខសម្ងាត់ ដើម្បីបន្ថែម កែ ឬលុបពាក្យថ្មីៗ។
+            ពាក្យទាំងនោះនឹងប្រើក្នុងកម្មវិធីបម្លែងភ្លាមៗ។
+          </p>
+
+          <div class="wd-field admin-pass-field">
+            <label for="adminPasscode">លេខសម្ងាត់</label>
+            <input
+              id="adminPasscode"
+              name="passcode"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="បញ្ចូលលេខសម្ងាត់"
+              aria-required="true"
+              aria-describedby="adminGateError"
+            />
+          </div>
+          <p class="wd-error" id="adminGateError" role="alert" hidden></p>
+
+          <button type="submit" class="wd-save admin-gate-submit" id="adminGateSubmit">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+            <span>ចូលទៅគ្រប់គ្រង</span>
+          </button>
+          <a class="admin-back" href="index.html">← ត្រឡប់ទៅកម្មវិធីបម្លែង</a>
+        </form>
+      </section>
+
+      <section class="admin-app" id="adminApp" hidden aria-labelledby="adminTitle">
+        <header class="admin-top">
+          <p class="wd-eyebrow">តំបន់អ្នកគ្រប់គ្រង</p>
+          <h1 id="adminTitle">វចនានុក្រមផ្ទាល់ខ្លួន</h1>
+        </header>
+
+        <div class="admin-card">
+          <form class="word-form" id="wordForm" novalidate>
+            <header class="wd-head">
+              <div class="wd-head-copy">
+                <p class="wd-eyebrow">បន្ថែម ឬកែពាក្យ</p>
+                <h2 id="wordFormTitle">បន្ថែមពាក្យថ្មី</h2>
+                <p class="wd-sub">
+                  បញ្ចូលពាក្យខ្មែរ និងរបៀបសរសេរជាស៊ីងខ្មែរ។ ពាក្យនឹងដំណើរការភ្លាមៗ
+                  ក្នុងកម្មវិធីបម្លែង ហើយចងចាំទុកក្នុងឧបករណ៍នេះ។
+                </p>
+              </div>
+            </header>
+
+            <div class="wd-body">
+              <div class="wd-field">
+                <label for="wordKhmer"
+                  >អក្សរខ្មែរ <span class="wd-req" aria-hidden="true">*</span></label
+                >
+                <input
+                  id="wordKhmer"
+                  name="khmer"
+                  type="text"
+                  lang="km"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="ឧ. សាលារៀន"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="wd-field">
+                <div class="wd-label-row">
+                  <label for="wordReadable"
+                    >ស៊ីងខ្មែរ — អានងាយ
+                    <span class="wd-req" aria-hidden="true">*</span></label
+                  >
+                  <button type="button" class="wd-suggest" id="wordSuggest" hidden></button>
+                </div>
+                <input
+                  id="wordReadable"
+                  name="readable"
+                  type="text"
+                  lang="en"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="ឧ. sala rean"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="wd-field">
+                <label for="wordShort"
+                  >ស៊ីងខ្មែរ — ខ្លីលឿន
+                  <span class="wd-optional">(មិនចាំបាច់)</span></label
+                >
+                <input
+                  id="wordShort"
+                  name="short"
+                  type="text"
+                  lang="en"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="ទុកទទេ = ដូចអានងាយ"
+                />
+              </div>
+
+              <p class="wd-note" id="wordNote" hidden></p>
+              <div class="wd-preview is-empty" id="wordPreview" aria-live="polite">
+                មើលជាមុន៖ វាយអក្សរខ្មែរ និងស៊ីងខ្មែរខាងលើ
+              </div>
+              <p class="wd-error" id="wordError" role="alert" hidden></p>
+
+              <div class="wd-actions">
+                <button type="submit" class="wd-save" id="wordSave">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span>រក្សាទុកពាក្យ</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <section class="wd-list-section" aria-labelledby="wdListTitle">
+            <div class="wd-list-head">
+              <h3 id="wdListTitle">
+                ពាក្យរបស់ខ្ញុំ
+                <span class="wd-list-count" id="wordListCount"></span>
+              </h3>
+              <button type="button" class="wd-clear" id="wordClearAll" hidden>
+                លុបទាំងអស់
+              </button>
+            </div>
+            <ul class="wd-list" id="wordList"></ul>
+            <p class="wd-empty" id="wordListEmpty">
+              មិនទាន់មានពាក្យផ្ទាល់ខ្លួននៅឡើយទេ។ បន្ថែមពាក្យដំបូងរបស់អ្នកនៅខាងលើ។
+            </p>
+          </section>
+        </div>
+
+        <p class="admin-footnote">
+          ពាក្យត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះតែប៉ុណ្ណោះ (localStorage)។
+          ចុច «សាក» ដើម្បីបើកពាក្យនោះក្នុងកម្មវិធីបម្លែង។
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <p
+        style="
+          max-width: 640px;
+          margin: 24px auto;
+          padding: 16px 20px;
+          border: 2px solid #1b1b3a;
+          border-radius: 14px;
+          background: #fbf6ea;
+          font-family: sans-serif;
+        "
+      >
+        សូមបើក JavaScript ដើម្បីប្រើទំព័រគ្រប់គ្រងនេះ។
+      </p>
+    </noscript>
+
+    <script src="assets/js/lexicon.js"></script>
+    <script src="assets/js/engine.js"></script>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>

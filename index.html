@@ -16,9 +16,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B1B3A'/%3E%3Cpath d='M16 24h26l-7-7m7 7-7 7' stroke='%23F5B93B' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l7 7m-7-7 7-7' stroke='%23F25C2A' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <!-- Telegram Mini App SDK (local copy, no network needed). No-op in a regular browser. -->
-    <script src="telegram-web-app.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
     <div class="backdrop" aria-hidden="true">
@@ -26,16 +24,43 @@
     </div>
 
     <header class="topbar">
-      <a class="brand" href="#" aria-label="ស៊ីងខ្មែរ — ទំព័រដើម">
-        <span class="brand-mark" aria-hidden="true">ស</span>
-        <span class="brand-text">
-          <span class="brand-name">ស៊ីងខ្មែរ</span>
-          <span class="brand-sub">KHMER → SING KHMER</span>
-        </span>
-      </a>
-      <div class="top-pill">
-        <span class="pulse" aria-hidden="true"></span>
-        ដំណើរការក្នុងឧបករណ៍ · មិនបញ្ជូនទិន្នន័យ
+      <div class="topbar-start">
+        <a class="brand" href="#top" aria-label="ស៊ីងខ្មែរ — ត្រឡប់ទៅខាងលើ">
+          <span class="brand-mark" aria-hidden="true">ស</span>
+          <span class="brand-text">
+            <span class="brand-name">ស៊ីងខ្មែរ</span>
+            <span class="brand-sub">KHMER → SING KHMER</span>
+          </span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="ម៉ឺនុយមេ">
+        <a class="nav-link is-active" href="#bench" aria-current="location">បម្លែង</a>
+        <a class="nav-link" href="#examples">ឧទាហរណ៍</a>
+        <a class="nav-link" href="#notes">របៀបប្រើ</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-link nav-link-admin" href="admin.html">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="11" width="16" height="10" rx="2.5" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+          គ្រប់គ្រង
+        </a>
+      </nav>
+      <div class="topbar-end">
+        <div class="top-pill">
+          <span class="pulse" aria-hidden="true"></span>
+          ដំណើរការក្នុងឧបករណ៍ · មិនបញ្ជូនទិន្នន័យ
+        </div>
       </div>
     </header>
 
@@ -125,7 +150,6 @@
             </svg>
             <span>ប្តូរទិស</span>
           </button>
-          <br />
         </div>
         <div class="bench-grid">
           <div class="pane pane-in">
@@ -319,13 +343,13 @@
           </div>
         </div>
 
-        <div class="examples">
+        <div class="examples" id="examples">
           <span class="examples-label">ឧទាហរណ៍</span>
           <div class="chips" id="chips"></div>
         </div>
       </section>
 
-      <section class="notes" aria-label="អំពីការប្រើប្រាស់">
+      <section class="notes" id="notes" aria-label="អំពីការប្រើប្រាស់">
         <article class="note">
           <div class="note-top">
             <span class="note-num">01</span>
@@ -385,10 +409,9 @@
       </p>
     </noscript>
 
-    <script src="lexicon.js"></script>
-    <script src="engine.js"></script>
+    <script src="assets/js/lexicon.js"></script>
+    <script src="assets/js/engine.js"></script>
     <script src="vendor/tesseract/tesseract.min.js"></script>
-    <script src="telegram.js"></script>
-    <script src="app.js"></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>
