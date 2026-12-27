@@ -2,8 +2,12 @@
 --
 -- Run once in the Supabase SQL editor (or: supabase db push).
 -- Words are shared: one table, so a word added on one device shows up on the
--- translator everywhere. Writes go through the client anon key, so RLS decides
--- who may write — the page passcode is only a UI gate, not security.
+-- translator everywhere. Writes go through the client publishable key, so RLS
+-- decides who may write — the page passcode is only a UI gate, not security.
+--
+-- NOTE: the app uses the publishable (anon) key from the browser, so this file
+-- must allow writes from `anon` unless you add Supabase Auth to the admin page.
+-- The admin_users variant is documented at the bottom.
 
 -- ---------------------------------------------------------------------
 -- Table: one row per Khmer spelling
@@ -51,22 +55,22 @@ create policy "words are readable by everyone"
   to anon, authenticated
   using (true);
 
--- Writes. Default policy grants them to any signed-in user. The app does not
--- use Supabase auth yet — it gates the admin page with a local passcode — so
--- until you switch to auth, keep writes going through the service role or
--- tighten this to the admin_users check shown at the bottom.
+-- Writes. The app sends the browser's publishable key, which Supabase maps to
+-- the `anon` role — and there is no sign-in in the app yet — so writes are
+-- granted to `anon` here. Tighten this by adding Supabase Auth to admin.html
+-- and switching these policies to `to authenticated`.
 drop policy if exists "admin can insert words" on public.singkhmer_words;
 create policy "admin can insert words"
   on public.singkhmer_words
   for insert
-  to authenticated
+  to anon, authenticated
   with check (true);
 
 drop policy if exists "admin can update words" on public.singkhmer_words;
 create policy "admin can update words"
   on public.singkhmer_words
   for update
-  to authenticated
+  to anon, authenticated
   using (true)
   with check (true);
 
@@ -74,7 +78,7 @@ drop policy if exists "admin can delete words" on public.singkhmer_words;
 create policy "admin can delete words"
   on public.singkhmer_words
   for delete
-  to authenticated
+  to anon, authenticated
   using (true);
 
 -- ---------------------------------------------------------------------

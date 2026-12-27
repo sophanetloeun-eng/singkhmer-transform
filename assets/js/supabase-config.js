@@ -9,6 +9,6 @@
 // comes from Row Level Security in supabase/schema.sql, never from this key.
 
 window.SING_KHM_SUPABASE = {
-  url: '',      // e.g. https://abcdefghijklmnop.supabase.co
-  anonKey: ''   // the "anon" / "publishable" key
+  url: 'https://rlheytbsvkcqbljtisby.supabase.co',   // project URL
+  anonKey: 'sb_publishable_qSGw5WPP9WiqZ9aSy6EjHA_mJxk3O-_'
 };
